@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T10:36:54.569Z",
-  "freezeUntil": "2026-12-07T10:36:54.569Z",
+  "generatedAt": "2026-12-05T02:51:24.334Z",
+  "freezeUntil": "2026-12-08T02:51:24.334Z",
   "catalogVersion": 13,
   "scheduleVersion": 17,
   "sourceEdition": "god-of-war-series-20261101",
@@ -20062,6 +20062,219 @@
       "end": "2026-12-07T13:52:08.000+03:00",
       "theme": "Документальный фильм",
       "rotationGroup": "documentaries",
+      "auto": true
+    },
+    {
+      "id": "filler-202612071352-cam-aquarium-pacific",
+      "video": "cam-aquarium-pacific",
+      "start": "2026-12-07T13:52:08.000+03:00",
+      "end": "2026-12-07T14:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612071400-god-of-war-god-of-war-02",
+      "video": "god-of-war-02",
+      "start": "2026-12-07T14:00:00.000+03:00",
+      "end": "2026-12-07T15:23:13.000+03:00",
+      "theme": "God of War",
+      "rotationGroup": "god-of-war",
+      "auto": true
+    },
+    {
+      "id": "stone-202612071523-stone-FK_pxbFJyIQ",
+      "video": "stone-FK_pxbFJyIQ",
+      "start": "2026-12-07T15:23:13.000+03:00",
+      "end": "2026-12-07T16:00:00.000+03:00",
+      "offsetSeconds": 370,
+      "theme": "Stone Simulator",
+      "rotationGroup": "stone",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612071600-earth-earth-bbc-05",
+      "video": "earth-bbc-05",
+      "start": "2026-12-07T16:00:00.000+03:00",
+      "end": "2026-12-07T16:52:15.000+03:00",
+      "theme": "Земля BBC",
+      "rotationGroup": "earth",
+      "auto": true
+    },
+    {
+      "id": "filler-202612071652-cam-utopia-top-wall",
+      "video": "cam-utopia-top-wall",
+      "start": "2026-12-07T16:52:15.000+03:00",
+      "end": "2026-12-07T17:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612071700-games-crime-scene-cleaner-02",
+      "video": "crime-scene-cleaner-02",
+      "start": "2026-12-07T17:00:00.000+03:00",
+      "end": "2026-12-07T18:12:35.000+03:00",
+      "theme": "Игровые истории",
+      "rotationGroup": "games",
+      "auto": true
+    },
+    {
+      "id": "filler-202612071812-cam-tropical-reef",
+      "video": "cam-tropical-reef",
+      "start": "2026-12-07T18:12:35.000+03:00",
+      "end": "2026-12-07T19:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612071900-civilisation-civilisation-02",
+      "video": "civilisation-02",
+      "start": "2026-12-07T19:00:00.000+03:00",
+      "end": "2026-12-07T19:48:24.000+03:00",
+      "theme": "Цивилизация",
+      "rotationGroup": "civilisation",
+      "auto": true
+    },
+    {
+      "id": "stone-202612071948-stone-xo3FZ0Fn68k",
+      "video": "stone-xo3FZ0Fn68k",
+      "start": "2026-12-07T19:48:24.000+03:00",
+      "end": "2026-12-07T20:00:00.000+03:00",
+      "offsetSeconds": 0,
+      "theme": "Stone Simulator",
+      "rotationGroup": "stone",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612072000-voyages-voyages-discovery-03",
+      "video": "voyages-discovery-03",
+      "start": "2026-12-07T20:00:00.000+03:00",
+      "end": "2026-12-07T20:59:00.000+03:00",
+      "theme": "Великие географические открытия",
+      "rotationGroup": "voyages",
+      "auto": true
+    },
+    {
+      "id": "filler-202612072059-cam-utopia-sandy-channel",
+      "video": "cam-utopia-sandy-channel",
+      "start": "2026-12-07T20:59:00.000+03:00",
+      "end": "2026-12-07T21:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612072100-documentaries-bbc-birds-of-paradise",
+      "video": "bbc-birds-of-paradise",
+      "start": "2026-12-07T21:00:00.000+03:00",
+      "end": "2026-12-07T21:51:34.000+03:00",
+      "theme": "Документальный фильм",
+      "rotationGroup": "documentaries",
+      "auto": true
+    },
+    {
+      "id": "filler-202612072151-cam-utopia-back-channel",
+      "video": "cam-utopia-back-channel",
+      "start": "2026-12-07T21:51:34.000+03:00",
+      "end": "2026-12-07T22:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612072200-god-of-war-god-of-war-03",
+      "video": "god-of-war-03",
+      "start": "2026-12-07T22:00:00.000+03:00",
+      "end": "2026-12-08T01:06:29.000+03:00",
+      "theme": "God of War",
+      "rotationGroup": "god-of-war",
+      "auto": true
+    },
+    {
+      "id": "stone-202612080106-stone-FK_pxbFJyIQ",
+      "video": "stone-FK_pxbFJyIQ",
+      "start": "2026-12-08T01:06:29.000+03:00",
+      "end": "2026-12-08T02:00:00.000+03:00",
+      "offsetSeconds": 5906,
+      "theme": "Stone Simulator",
+      "rotationGroup": "stone",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612080200-earth-earth-bbc-01",
+      "video": "earth-bbc-01",
+      "start": "2026-12-08T02:00:00.000+03:00",
+      "end": "2026-12-08T02:52:06.000+03:00",
+      "theme": "Земля BBC",
+      "rotationGroup": "earth",
+      "auto": true
+    },
+    {
+      "id": "filler-202612080252-cam-aquarium-pacific",
+      "video": "cam-aquarium-pacific",
+      "start": "2026-12-08T02:52:06.000+03:00",
+      "end": "2026-12-08T03:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612080300-games-ashes-to-ashes-kcd2",
+      "video": "ashes-to-ashes-kcd2",
+      "start": "2026-12-08T03:00:00.000+03:00",
+      "end": "2026-12-08T03:20:57.000+03:00",
+      "theme": "Игровые истории",
+      "rotationGroup": "games",
+      "auto": true
+    },
+    {
+      "id": "filler-202612080320-cam-utopia-top-wall",
+      "video": "cam-utopia-top-wall",
+      "start": "2026-12-08T03:20:57.000+03:00",
+      "end": "2026-12-08T04:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612080400-civilisation-civilisation-03",
+      "video": "civilisation-03",
+      "start": "2026-12-08T04:00:00.000+03:00",
+      "end": "2026-12-08T04:49:48.000+03:00",
+      "theme": "Цивилизация",
+      "rotationGroup": "civilisation",
+      "auto": true
+    },
+    {
+      "id": "stone-202612080449-stone-xo3FZ0Fn68k",
+      "video": "stone-xo3FZ0Fn68k",
+      "start": "2026-12-08T04:49:48.000+03:00",
+      "end": "2026-12-08T05:00:00.000+03:00",
+      "offsetSeconds": 0,
+      "theme": "Stone Simulator",
+      "rotationGroup": "stone",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612080500-voyages-voyages-discovery-04",
+      "video": "voyages-discovery-04",
+      "start": "2026-12-08T05:00:00.000+03:00",
+      "end": "2026-12-08T05:59:17.000+03:00",
+      "theme": "Великие географические открытия",
+      "rotationGroup": "voyages",
       "auto": true
     }
   ]
