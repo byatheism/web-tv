@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "videos": {
     "civilisation-01": {
       "title": "Цивилизация - 1. На грани выживания",
@@ -630,7 +630,8 @@
       "author": "ShoobahDoobah",
       "category": "Игровые истории",
       "series": "Crime Scene Cleaner",
-      "episode": 1
+      "episode": 1,
+      "status": "paused"
     },
     "crime-scene-cleaner-02": {
       "title": "Crime Scene Cleaner: Часть 2. Испытание кровью",
@@ -642,7 +643,8 @@
       "author": "ShoobahDoobah",
       "category": "Игровые истории",
       "series": "Crime Scene Cleaner",
-      "episode": 2
+      "episode": 2,
+      "status": "paused"
     },
     "stone-xo3FZ0Fn68k": {
       "title": "Stone Simulator",
