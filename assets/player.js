@@ -1,8 +1,8 @@
-import {Programme,BroadcastClock} from './schedule.js?v=0.6.7';
-import {$,time,date,el,duration} from './common.js?v=0.6.7';
-import {createMedia,loadYouTube} from './media.js?v=0.6.7';
+import {Programme,BroadcastClock} from './schedule.js?v=0.6.8';
+import {$,time,date,el,duration} from './common.js?v=0.6.8';
+import {createMedia,loadYouTube} from './media.js?v=0.6.8';
 
-import {createViewerGuide} from './guide.js?v=0.6.7';
+import {createViewerGuide} from './guide.js?v=0.6.8';
 
 const clock=new BroadcastClock(),programme=new Programme(clock),guide=createViewerGuide();
 const clockTime=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
@@ -257,7 +257,9 @@ function render(){
   const slate=!p||failed;
   $('tv').classList.toggle('no-program',slate);
   $('slate-clock').textContent=clockTime.format(now);
-  $('slate-heading').textContent=next.length?'Следующая передача':'До следующей встречи';
+  const slateHeading=$('slate-heading');
+  slateHeading.hidden=next.length>0;
+  slateHeading.textContent=next.length?'':'До следующей встречи';
   $('slate-title').textContent=failed&&p?(p.filler?'Прямой эфир':programme.video(p).title):next.length?(next[0].premiere?'Премьера · ':'')+programme.video(next[0]).title:'Новые показы появятся позже';
   $('slate-countdown').textContent=next.length?`${date.format(next[0].startMs)}, ${time.format(next[0].startMs)} · через ${duration((next[0].startMs-now)/1000)}`:'';
 
