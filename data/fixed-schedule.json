@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T09:45:49.485Z",
-  "freezeUntil": "2026-12-09T09:45:49.485Z",
+  "generatedAt": "2026-12-06T10:31:28.971Z",
+  "freezeUntil": "2026-12-09T10:31:28.971Z",
   "catalogVersion": 16,
   "scheduleVersion": 17,
   "sourceEdition": "god-of-war-series-20261101",
@@ -20867,6 +20867,16 @@
       "end": "2026-12-09T13:06:29.000+03:00",
       "theme": "God of War",
       "rotationGroup": "god-of-war",
+      "auto": true
+    },
+    {
+      "id": "filler-202612091306-cam-tropical-reef",
+      "video": "cam-tropical-reef",
+      "start": "2026-12-09T13:06:29.000+03:00",
+      "end": "2026-12-09T14:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
       "auto": true
     }
   ]
