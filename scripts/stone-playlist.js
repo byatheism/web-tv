@@ -18,6 +18,8 @@ export function mergeStonePlaylist(catalog,entries){
     if(seen.has(id))throw Error('Duplicate Stone Simulator video '+entry.id);
     seen.add(id);
     const prev=catalog.videos[id];
+    // Existing entries are curated by the administrator; never restore or overwrite them.
+    if(prev || Object.values(catalog.videos).some(v=>v.source?.videoId===entry.id))continue;
     const episode=Number.isInteger(prev?.episode)&&prev.episode>0?prev.episode:nextEpisode++;
     const next={
       title:(entry.title||'Stone Simulator').trim(),

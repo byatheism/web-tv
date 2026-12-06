@@ -17,6 +17,7 @@ function slotAtOrAfter(ms, minutes){
   const step=minutes*60000;
   return Math.ceil(ms/step)*step;
 }
+export const isOnAir = video => !!video && (video.status === undefined || video.status === 'active');
 function videoGroupMembers(catalog, group){
   let ids=[];
   if(group.type==='series'){
@@ -29,7 +30,6 @@ function videoGroupMembers(catalog, group){
   }else if(group.type==='ids'){
     ids=(group.videos||[]).filter(id=>catalog.videos[id]);
   }
-  if(!ids.length)throw Error('Пустая группа ротации: '+group.id);
   return ids;
 }
 // Pick a complete Stone Simulator excerpt for a fixed broadcast gap. All clients
@@ -37,7 +37,7 @@ function videoGroupMembers(catalog, group){
 export function chooseStoneExcerpt(catalog, members, gapSeconds, lastUsed=new Map(), startMs=0){
   const safety=3; // leave a small margin so the source never ends before the slot
   const fitting=members.map((id,index)=>({id,index,video:catalog.videos[id]}))
-    .filter(x=>x.video&&!x.video.live&&x.video.durationSeconds>=gapSeconds+safety);
+    .filter(x=>isOnAir(x.video)&&!x.video.live&&x.video.durationSeconds>=gapSeconds+safety);
   if(!fitting.length)return null;
   fitting.sort((a,b)=>(lastUsed.get(a.id)??-Infinity)-(lastUsed.get(b.id)??-Infinity)||a.index-b.index);
   const {id,video}=fitting[0];
@@ -66,7 +66,7 @@ function selectFixedPrograms(catalog,schedule,fixed,now){
   if(!fixed||!Array.isArray(fixed.programs))return [];
   const valid=fixed.programs.filter(p=>p&&catalog.videos[p.video]&&typeof p.start==='string'&&typeof p.end==='string');
   const exact=fixed.scheduleVersion===schedule.version&&fixed.catalogVersion===catalog.version&&sameCatalogIds(catalog,fixed);
-  if(exact)return valid;
+  if(exact)return valid.filter(p=>Date.parse(p.start)<=now||isOnAir(catalog.videos[p.video]));
   // If the catalogue or rotation changed, keep history and the already-started show,
   // but regenerate everything that has not started yet.
   return valid.filter(p=>Date.parse(p.start)<=now);
@@ -85,23 +85,24 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
   const reservedSeries=new Set((r.groups||[]).filter(g=>g.type==='series').map(g=>g.value));
   const groups=(r.groups||[]).map((g,index)=>{
     if(!g||typeof g.id!=='string'||!g.id||!['series','category','ids'].includes(g.type))throw Error('Некорректная группа ротации');
-    const members=videoGroupMembers(catalog,g).filter(id=>g.type!=='category'||!reservedSeries.has(catalog.videos[id].series));
-    if(!members.length)throw Error('Пустая группа после исключения отдельных сериалов: '+g.id);
-    return {...g,index,members};
-  });
+    const allMembers=videoGroupMembers(catalog,g).filter(id=>g.type!=='category'||!reservedSeries.has(catalog.videos[id].series));
+    const members=allMembers.filter(id=>isOnAir(catalog.videos[id]));
+    return {...g,index,members,allMembers};
+  }).filter(g=>g.members.length);
   if(groups.length<2)throw Error('Для ротации нужны минимум две группы');
 
   let filler=null;
   if(r.filler){
     const g=r.filler;
     if(!g||!['series','category','ids'].includes(g.type))throw Error('Некорректная группа заполнения эфира');
-    filler={...g,members:videoGroupMembers(catalog,g)};
+    filler={...g,members:videoGroupMembers(catalog,g).filter(id=>isOnAir(catalog.videos[id]))};
+    if(!filler.members.length)throw Error('Оставьте хотя бы одну активную веб-камеру');
   }
   let stones=null;
   if(r.stone){
     const g=r.stone;
     if(!g||!['series','category','ids'].includes(g.type))throw Error('Некорректная группа Stone Simulator');
-    stones={...g,members:videoGroupMembers(catalog,g)};
+    stones={...g,members:videoGroupMembers(catalog,g).filter(id=>isOnAir(catalog.videos[id]))};
   }
 
   const videoLast=new Map(), groupLast=new Map(groups.map(g=>[g.id,-Infinity])), ever=new Set();
@@ -111,13 +112,14 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
   for(const g of groups){
     let lastMember=-1;
     for(const p of orderedHistory){
-      const idx=g.members.indexOf(p.video);
+      const idx=g.allMembers.indexOf(p.video);
       if(idx>=0){
         lastMember=idx;
         groupLast.set(g.id,p.startMs);
       }
     }
-    groupNext.set(g.id,(lastMember+1+g.members.length)%g.members.length);
+    const next=g.allMembers.slice(lastMember+1).concat(g.allMembers.slice(0,lastMember+1)).find(id=>g.members.includes(id));
+    groupNext.set(g.id,g.members.indexOf(next));
   }
   for(const p of orderedHistory){
     if(!catalog.videos[p.video]?.live){
@@ -257,6 +259,7 @@ export function validate(catalog, schedule, now=Date.now(), fixed=null) {
 
   for (const [id, v] of Object.entries(catalog.videos)) {
     if (!id || !v || typeof v.title !== 'string' || !v.title.trim() || !Number.isFinite(v.durationSeconds) || v.durationSeconds <= 0) throw Error('Некорректное видео: ' + id);
+    if (v.status !== undefined && !['active','paused','deleted'].includes(v.status)) throw Error('Некорректный статус: ' + id);
     if (v.live !== undefined && typeof v.live !== 'boolean') throw Error('Некорректный признак live: ' + id);
     const source = v.source;
     if (!(source?.type === 'youtube' && /^[A-Za-z0-9_-]{11}$/.test(source.videoId)) && !(source?.type === 'file' && safeURL(source.url))) throw Error('Некорректный источник: ' + id);
@@ -276,7 +279,7 @@ export function validate(catalog, schedule, now=Date.now(), fixed=null) {
     return {...p,startMs,endMs};
   };
 
-  const explicit=schedule.programs.map(normalize).sort((a,b)=>a.startMs-b.startMs);
+  const explicit=schedule.programs.filter(p=>Date.parse(p.start)<=now||!catalog.videos[p.video]||isOnAir(catalog.videos[p.video])).map(normalize).sort((a,b)=>a.startMs-b.startMs);
   const fixedPrograms=selectFixedPrograms(catalog,schedule,fixed,now).map(normalize).sort((a,b)=>a.startMs-b.startMs);
   const history=[...explicit,...fixedPrograms].sort((a,b)=>a.startMs-b.startMs);
   const generated=generateRotation(catalog,schedule,history,now).map(normalize);

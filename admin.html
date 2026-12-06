@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>DOC TV — Управление эфиром</title>
+<link rel="stylesheet" href="./assets/admin.css?v=1">
+<script type="module" src="./assets/admin.js?v=1"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">DOC<span>TV</span></span><span class="top-label">Управление эфиром</span></div><a href="./index.html">← На телеканал</a></header>
+<main>
+<div class="intro"><div><p class="eyebrow">СТУДИЯ / КАТАЛОГ</p><h1>Видеотека</h1><p class="muted">Все передачи, игровые истории и отбивки вашего канала</p></div><div class="auth-actions"><button id="import" disabled>Импорт YouTube</button> <button id="add" class="primary" disabled>＋ Добавить видео</button></div></div>
+<section class="stats" aria-label="Состояние видеотеки">
+<div><span>В эфирной ротации</span><strong id="active-count">—</strong></div><div><span>Временно снято</span><strong id="paused-count">—</strong></div><div><span>Удалено из ротации</span><strong id="deleted-count">—</strong></div>
+<div><span>Версия каталога</span><strong id="catalog-version">—</strong></div>
+</section>
+<section class="auth">
+<div><h2>Доступ к редактированию</h2><p id="auth-desc">Каталог доступен без входа. Для публикации изменений подключите GitHub.</p></div>
+<div class="auth-actions"><button id="connect" class="primary">Подключить GitHub</button><button id="disconnect" hidden>Отключиться</button></div>
+<details id="auth-help"><summary>Как получить доступ</summary><p>В GitHub создайте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained personal access token</a> только для репозитория <strong>byatheism/web-tv</strong>, с разрешением Contents: Read and write (для автоматического импорта дополнительно Actions: Read and write). Токен остаётся в памяти этой вкладки и сбрасывается при её закрытии или выходе.</p></details>
+</section>
+<div class="notice" id="message" role="status" aria-live="polite">Загрузка каталога…</div>
+<section class="library">
+<div class="toolbar"><label class="search"><span>Поиск</span><input id="search" type="search" placeholder="Название, автор, цикл…"></label><label><span>Категория</span><select id="category"><option value="">Все категории</option></select></label><label><span>Статус</span><select id="status"><option value="working">Все кроме удалённых</option><option value="active">В ротации</option><option value="paused">Снято временно</option><option value="deleted">Удалённые</option><option value="all">Все записи</option></select></label><label><span>Сортировка</span><select id="sort"><option value="new">Последние в каталоге</option><option value="title">По названию</option><option value="series">По циклу и серии</option><option value="duration">По длительности</option></select></label></div>
+<div class="list-header"><span id="result-count">Загрузка…</span><div><a href="https://github.com/byatheism/web-tv/actions/workflows/add-video.yml" target="_blank" rel="noopener">Импорт через GitHub ↗</a> <button id="reload">Обновить</button></div></div>
+<div class="table-scroll"><table><thead><tr><th>Видео</th><th>Категория / цикл</th><th>Длительность</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" class="empty" hidden>Нет видео по этим фильтрам.</p>
+</section>
+<div class="savebar" id="savebar" hidden><div><strong id="dirty-count">Изменения</strong><p>Черновик пока не влияет на эфир.</p></div><button id="discard">Отменить всё</button><button id="publish" class="primary">Опубликовать изменения</button></div>
+<footer>DOC TV · Управление каталогом · Минск (UTC+3)</footer>
+</main>
+<dialog id="login"><form id="login-form"><div class="dialog-heading"><h2>Подключение к GitHub</h2><button type="button" class="close" data-close="login" aria-label="Закрыть">×</button></div><p>Токен с доступом к содержимому byatheism/web-tv. Он не сохраняется в браузере.</p><label>Токен<input id="token" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label><div class="dialog-actions"><button type="button" data-close="login">Отмена</button><button class="primary" type="submit">Подключиться</button></div></form></dialog>
+<dialog id="editor"><form id="video-form"><div class="dialog-heading"><h2 id="editor-title">Добавить видео</h2><button type="button" class="close" data-close="editor" aria-label="Закрыть">×</button></div>
+<label>Ссылка на видео (YouTube или прямой HTTPS-файл)<input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=…"></label>
+<label>Название<input name="title" maxlength="180" required></label>
+<div class="fields"><label>Категория<select name="category" required></select></label><label>Длительность, секунд<input name="durationSeconds" type="number" min="1" max="86400" required></label><label>Цикл / сериал<input name="series" list="series-list" maxlength="120"></label><label>Номер серии<input name="episode" type="number" min="1" step="1"></label><label>Автор<input name="author" maxlength="120"></label><label>Страна<input name="country" maxlength="120"></label><label>Год<input name="year" maxlength="40"></label></div><label>Описание<textarea name="summary" rows="3" maxlength="1200"></textarea></label>
+<p id="editor-note" class="muted"></p><p id="editor-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" data-close="editor">Отмена</button><button class="primary" type="submit">Сохранить в черновик</button></div></form></dialog>
+<dialog id="importer"><form id="import-form"><div class="dialog-heading"><h2>Импорт YouTube</h2><button type="button" class="close" data-close="importer" aria-label="Закрыть">×</button></div><p class="muted">GitHub получит названия и длительности, проверит каталог и создаст предложение об изменении (Pull Request). После проверки его нужно объединить с main. Требуется разрешение Actions: Read and write.</p><label>Ссылка на YouTube<input name="source" type="url" required placeholder="https://www.youtube.com/playlist?list=…"></label><div class="fields"><label>Что импортируем<select name="kind"><option value="video">Одно видео</option><option value="playlist">Плейлист (до 60 видео)</option></select></label><label>Категория<select name="media_type"><option value="documentary">Документальные фильмы</option><option value="game">Игровые истории</option><option value="stone">Stone Simulator</option><option value="webcam">Веб-камеры</option></select></label><label>Цикл / сериал<input name="series" list="series-list"></label><label>Номер серии (для одного видео)<input name="episode" type="number" min="1"></label></div><p id="import-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" data-close="importer">Отмена</button><button type="submit" class="primary">Запустить импорт</button></div></form></dialog><datalist id="series-list"></datalist>
+</body>
+</html>

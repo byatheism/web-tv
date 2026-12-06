@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import {validate,Programme,protectStarted,warnings,clone,BroadcastClock,generateRotation,chooseStoneExcerpt} from '../assets/schedule.js';
 import {mergeStonePlaylist} from '../scripts/stone-playlist.js';
 
-const catalog=JSON.parse(fs.readFileSync(new URL('../data/videos.json',import.meta.url)));
-const schedule=JSON.parse(fs.readFileSync(new URL('../data/schedule.json',import.meta.url)));
-const fixed=JSON.parse(fs.readFileSync(new URL('../data/fixed-schedule.json',import.meta.url)));
+const catalog=JSON.parse(fs.readFileSync(new URL('./fixtures/videos.json',import.meta.url)));
+const schedule=JSON.parse(fs.readFileSync(new URL('./fixtures/schedule.json',import.meta.url)));
+const at=Date.parse('2026-10-08T12:00:00+03:00');
+const fixed={generatedAt:new Date(at).toISOString(),freezeUntil:new Date(at+3*86400000).toISOString(),catalogVersion:catalog.version,scheduleVersion:schedule.version,catalogIds:Object.keys(catalog.videos).sort(),programs:validate(catalog,schedule,at).programs.filter(p=>p.auto&&p.startMs<=at+3*86400000).map(({startMs,endMs,...p})=>p)};
 const instant=Date.parse('2026-10-06T21:25:00+03:00');
 const rotationNow=Date.parse('2026-10-07T12:03:00+03:00');
 
