@@ -1,8 +1,8 @@
-import {Programme,BroadcastClock} from './schedule.js?v=0.6.1';
-import {$,time,date,el,duration} from './common.js?v=0.6.1';
-import {createMedia,loadYouTube} from './media.js?v=0.6.1';
+import {Programme,BroadcastClock} from './schedule.js?v=0.6.2';
+import {$,time,date,el,duration} from './common.js?v=0.6.2';
+import {createMedia,loadYouTube} from './media.js?v=0.6.2';
 
-import {createViewerGuide} from './guide.js?v=0.6.1';
+import {createViewerGuide} from './guide.js?v=0.6.2';
 
 const clock=new BroadcastClock(),programme=new Programme(clock),guide=createViewerGuide();
 const clockTime=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});

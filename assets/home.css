@@ -15,13 +15,18 @@ html.doc-viewer{overflow-y:scroll;scrollbar-color:#62564c #151617}
 .masthead nav a[aria-current],.masthead nav a:hover{color:var(--ink);border-color:var(--accent)}
 .clock-box{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft);white-space:nowrap}
 .doc-home #clock{font:700 18px ui-monospace,Consolas,monospace;color:var(--ink)}
-.doc-home main{display:block;height:auto;padding:25px 0 42px}
+.doc-home main{display:block;height:auto;padding:25px 0 42px;width:calc(100% - min(var(--space),29px)*2)}
+/* Match the visible picture aperture from the pre-redesign viewer. The
+   2px allowance is the new bezel, and the 14/8px adjustments reflect the
+   old tube borders when calculating the legacy aspect-ratio height. */
+.doc-home{--screen-w:min(1084px,calc(100vw - 96px));--screen-h:max(120px,calc((var(--screen-w) + 14px)*.5625 - 158px));--screen-case:calc(var(--screen-w) + 2px)}
 .eyebrow{margin:0 0 14px;font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
-.broadcast-layout{display:grid;grid-template-columns:minmax(0,2.38fr) minmax(0,1fr);align-items:start;gap:24px}
+.broadcast-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:24px}
+.doc-home :is(.broadcast-layout,.eyebrow,.guide-full){max-width:var(--screen-case);margin-inline:auto}
 .video-column{min-width:0}
 .doc-home .tv:not(:fullscreen){display:block;margin:0;padding:0;border:1px solid #494238;border-bottom:0;border-radius:12px 12px 0 0;background:#111;box-shadow:none}
 .doc-home .tv:not(:fullscreen)::before,.doc-home .tube::after,.doc-home .deck::after{display:none}
-.doc-home .tv:not(:fullscreen) .tube{height:0;padding-top:max(120px,43%,calc(56.25% - var(--crop-top) - var(--crop-bottom)));border:0;border-radius:11px 11px 0 0;box-shadow:none}
+.doc-home .tv:not(:fullscreen) .tube{height:var(--screen-h);padding-top:0;border:0;border-radius:11px 11px 0 0;box-shadow:none}
 .standby-card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:11px;background:radial-gradient(ellipse at 68% 30%,#71503965,transparent 58%),linear-gradient(140deg,#201a19,#302721 58%,#171719);color:#e2c6aa;font-size:clamp(11px,1.2vw,15px);letter-spacing:.09em;text-transform:uppercase;font-weight:600;pointer-events:none}
 .standby-mark{font-size:clamp(38px,7vw,100px);color:var(--ink);text-shadow:0 8px 45px #100e0b}
 .doc-home .deck{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;margin:0;padding:6px 12px;background:#141414f0;border:0;border-radius:0;box-shadow:none}
@@ -86,4 +91,18 @@ html.doc-viewer{overflow-y:scroll;scrollbar-color:#62564c #151617}
   .doc-home .deck{gap:5px;padding-inline:8px}
   .doc-home .date-picker{padding-inline:13px}
   .date-picker p{min-width:0;flex:1}
+}
+
+/* Keep the guide alongside only when it does not steal screen width. */
+@media(min-width:900px) and (min-height:520px){
+  .doc-home{--screen-w:min(1100px,calc(100vw - 80px));--screen-h:calc(100dvh - 299px)}
+}
+@media(min-width:1560px){
+  .doc-home main{width:calc(100% - var(--space)*2)}
+  .doc-home :is(.broadcast-layout,.eyebrow,.guide-full){max-width:none}
+  .broadcast-layout{grid-template-columns:var(--screen-case) minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .doc-home main{width:calc(100% - 36px)}
+  .doc-home{--screen-w:calc(100vw - 58px);--screen-h:max(120px,calc((var(--screen-w) + 8px)*.5625 - 139px))}
 }
