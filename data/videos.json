@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "videos": {
     "civilisation-01": {
       "title": "Цивилизация - 1. На грани выживания",
@@ -741,6 +741,70 @@
       "category": "Игровые истории",
       "series": "God of War",
       "episode": 6
+    },
+    "yt-5IbbDZzJ6fE": {
+      "title": "Набатейское царство: история народа, исчезнувшего в пустынях Аравии",
+      "category": "Документальные фильмы",
+      "durationSeconds": 2788,
+      "source": {
+        "type": "youtube",
+        "videoId": "5IbbDZzJ6fE"
+      }
+    },
+    "yt-KjRdGLPAZIY": {
+      "title": "Человек: первые люди на Земле. Серия 1",
+      "series": "Человек",
+      "category": "Документальные фильмы",
+      "durationSeconds": 2890,
+      "episode": 1,
+      "source": {
+        "type": "youtube",
+        "videoId": "KjRdGLPAZIY"
+      }
+    },
+    "yt-TSAh5K4uHlM": {
+      "title": "Человек: как Homo sapiens заселил всю планету. Серия 2",
+      "series": "Человек",
+      "category": "Документальные фильмы",
+      "durationSeconds": 2922,
+      "episode": 2,
+      "source": {
+        "type": "youtube",
+        "videoId": "TSAh5K4uHlM"
+      }
+    },
+    "yt-iyOiZcP4l74": {
+      "title": "Человек: куда исчезли другие виды людей? Серия 3",
+      "series": "Человек",
+      "category": "Документальные фильмы",
+      "durationSeconds": 2914,
+      "episode": 3,
+      "source": {
+        "type": "youtube",
+        "videoId": "iyOiZcP4l74"
+      }
+    },
+    "yt-vXQeADxHzas": {
+      "title": "Человек: охота на мамонтов и борьба за выживание в Америке. Серия 4",
+      "series": "Человек",
+      "category": "Документальные фильмы",
+      "durationSeconds": 2911,
+      "episode": 4,
+      "source": {
+        "type": "youtube",
+        "videoId": "vXQeADxHzas"
+      }
+    },
+    "yt-JiOZAaQpakw": {
+      "title": "Человек: как зародилась наша цивилизация. Серия 5",
+      "series": "Человек",
+      "category": "Документальные фильмы",
+      "durationSeconds": 2915,
+      "episode": 5,
+      "source": {
+        "type": "youtube",
+        "videoId": "JiOZAaQpakw"
+      }
     }
   }
 }
