@@ -1,0 +1,21 @@
+name: Build native DOC TV Manager
+on:
+  push:
+    branches: [manager-native-build]
+    paths: ['native/**', '.github/workflows/build-native-manager.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet publish native/DocTvManager.csproj -c Release -o build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DOC-TV-Manager-0.2.0
+          path: build/DOC-TV-Manager.exe
+          if-no-files-found: error
