@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T02:15:40.246Z",
-  "freezeUntil": "2026-12-09T02:15:40.246Z",
+  "generatedAt": "2026-12-06T05:51:56.498Z",
+  "freezeUntil": "2026-12-09T05:51:56.498Z",
   "catalogVersion": 13,
   "scheduleVersion": 17,
   "sourceEdition": "god-of-war-series-20261101",
@@ -20623,6 +20623,44 @@
       "end": "2026-12-09T05:59:00.000+03:00",
       "theme": "Великие географические открытия",
       "rotationGroup": "voyages",
+      "auto": true
+    },
+    {
+      "id": "filler-202612090559-cam-utopia-back-channel",
+      "video": "cam-utopia-back-channel",
+      "start": "2026-12-09T05:59:00.000+03:00",
+      "end": "2026-12-09T06:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612090600-documentaries-bbc-tutankhamun",
+      "video": "bbc-tutankhamun",
+      "start": "2026-12-09T06:00:00.000+03:00",
+      "end": "2026-12-09T06:44:04.000+03:00",
+      "theme": "Документальный фильм",
+      "rotationGroup": "documentaries",
+      "auto": true
+    },
+    {
+      "id": "filler-202612090644-cam-aquarium-pacific",
+      "video": "cam-aquarium-pacific",
+      "start": "2026-12-09T06:44:04.000+03:00",
+      "end": "2026-12-09T07:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612090700-god-of-war-god-of-war-01",
+      "video": "god-of-war-01",
+      "start": "2026-12-09T07:00:00.000+03:00",
+      "end": "2026-12-09T09:07:03.000+03:00",
+      "theme": "God of War",
+      "rotationGroup": "god-of-war",
       "auto": true
     }
   ]
