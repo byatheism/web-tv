@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru"><head>
+<html lang="ru" class="doc-viewer"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DOC TV</title>
 <meta name="description" content="Документальные фильмы и авторские программы по единому эфирному расписанию.">
-<link rel="stylesheet" href="./assets/style.css?v=0.6.0">
-<link rel="stylesheet" href="./assets/features.css?v=0.6.0">
-<link rel="stylesheet" href="./assets/home.css?v=0.6.0">
+<link rel="stylesheet" href="./assets/style.css?v=0.6.1">
+<link rel="stylesheet" href="./assets/features.css?v=0.6.1">
+<link rel="stylesheet" href="./assets/home.css?v=0.6.1">
 </head><body class="doc-home">
 <header class="masthead">
   <a class="wordmark" href="./"><span class="doc-logo">DOC<b>TV</b></span><span class="tagline">Документальное<br>телевидение</span></a>
@@ -25,7 +25,7 @@
 <aside class="guide" aria-labelledby="guide-title">
   <header class="guide-head"><h2 id="guide-title">Программа</h2><span id="guide-date"></span></header>
   <ul id="schedule"></ul>
-  <a class="guide-link" href="#programme" data-open-guide>Вся программа <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6"/></svg></a>
+  <button type="button" class="guide-link" id="guide-toggle" aria-controls="programme" aria-expanded="false">Вся программа <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6"/></svg></button>
 </aside>
 </div>
 <details id="programme" class="guide guide-full">
@@ -38,5 +38,5 @@
   </div>
   <ul id="day-schedule"></ul>
 </details>
-</main><script type="module" src="./assets/player.js?v=0.6.0"></script>
+</main><script type="module" src="./assets/player.js?v=0.6.1"></script>
 </body></html>

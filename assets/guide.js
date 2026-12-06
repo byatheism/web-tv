@@ -1,4 +1,4 @@
-import {$,el,time} from './common.js?v=0.6.0';
+import {$,el,time} from './common.js?v=0.6.1';
 
 const dayMs=86400000, minskOffset=3*3600000;
 const dayName=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',weekday:'long',day:'numeric',month:'long'});
@@ -32,7 +32,7 @@ function fillList(host,shows,active,next,video,section){
 }
 
 export function createViewerGuide(){
-  const details=$('programme');
+  const details=$('programme'),toggle=$('guide-toggle');
   let chosen=null,last=null;
   function paint(programme,now,active){
     if(!programme.raw)return;
@@ -54,7 +54,11 @@ export function createViewerGuide(){
   $('programme-prev').onclick=()=>shift(-1);
   $('programme-next').onclick=()=>shift(1);
   $('programme-today').onclick=()=>{chosen=null;if(last)paint(...last);};
-  details.addEventListener('toggle',()=>{if(last)paint(...last);});
+  toggle.onclick=()=>{details.open=!details.open;};
+  details.addEventListener('toggle',()=>{
+    toggle.setAttribute('aria-expanded',String(details.open));
+    if(last)paint(...last);
+  });
   for(const a of document.querySelectorAll('[data-open-guide]'))a.addEventListener('click',()=>{details.open=true;});
   if(location.hash==='#programme')details.open=true;
   return {show};

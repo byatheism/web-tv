@@ -1,4 +1,7 @@
 /* Viewer layout only. Playback cropping remains in style.css. */
+html.doc-viewer{overflow-y:scroll;scrollbar-color:#62564c #151617}
+@supports(scrollbar-gutter:stable){html.doc-viewer{overflow-y:auto;scrollbar-gutter:stable}}
+
 .doc-home{--surface:#1e1f20;--stroke:#383635;--ink:#f5f0e9;--soft:#beb6aa;--accent:#ffbf78;--space:clamp(18px,4vw,56px);height:auto;overflow:auto;background:#151617;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 .doc-home a{color:inherit;text-decoration:none}
 .doc-home .masthead,.doc-home main{width:calc(100% - var(--space)*2);max-width:1440px;margin:auto}
@@ -22,7 +25,6 @@
 .standby-card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:11px;background:radial-gradient(ellipse at 68% 30%,#71503965,transparent 58%),linear-gradient(140deg,#201a19,#302721 58%,#171719);color:#e2c6aa;font-size:clamp(11px,1.2vw,15px);letter-spacing:.09em;text-transform:uppercase;font-weight:600;pointer-events:none}
 .standby-mark{font-size:clamp(38px,7vw,100px);color:var(--ink);text-shadow:0 8px 45px #100e0b}
 .doc-home .deck{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;margin:0;padding:6px 12px;background:#141414f0;border:0;border-radius:0;box-shadow:none}
-.doc-home .tv:not(:fullscreen).on .deck{position:absolute;left:0;right:0;bottom:0;z-index:7;background:linear-gradient(0deg,#101011f5,#101011a8 75%,transparent)}
 .doc-home .tv:fullscreen{background:#121212;padding:0;max-width:none}
 .doc-home .tv:fullscreen .tube{border:0;border-radius:0;margin:0;box-shadow:none}
 .doc-home .tv:fullscreen .deck{z-index:7;border-radius:8px}
@@ -60,11 +62,11 @@
 .doc-home .guide li .guide-label{display:flex;flex-wrap:wrap;gap:2px 9px;margin-top:4px;color:var(--soft);font-size:12px;line-height:1.35}
 .guide .guide-premiere,.doc-home .guide .guide-current time{color:var(--accent)}
 .guide-current{background:#352a21;box-shadow:inset 3px 0 var(--accent)}
-.doc-home .guide-link{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;color:var(--accent);font-size:13px;font-weight:750}
-.guide-link:hover{text-decoration:underline}
-.guide-full{margin-top:22px}
-.guide-full summary{padding:15px 20px;cursor:pointer;font-size:16px;font-weight:750}
-.guide-full[open] summary{border-bottom:1px solid var(--stroke)}
+.doc-home .guide-link{width:100%;border:0;border-radius:0;background:transparent;display:flex;align-items:center;text-align:left;justify-content:space-between;gap:12px;padding:16px 20px;color:var(--accent);font-size:13px;font-weight:750}
+.guide-link:hover{text-decoration:underline}.guide-link[aria-expanded="true"] svg{transform:rotate(90deg)}
+.guide-full{margin-top:22px;overflow-anchor:none}
+.guide-full summary{padding:15px 20px;border-bottom:1px solid transparent;cursor:pointer;font-size:16px;font-weight:750}
+.guide-full[open] summary{border-bottom-color:var(--stroke)}
 .doc-home .date-picker{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:13px 20px;border-bottom:1px solid var(--stroke)}
 .date-picker p{min-width:160px;margin:0;font-weight:700;text-align:center}
 .doc-home .date-picker button{background:#262321;border-color:#554941;color:var(--ink);min-height:40px}
