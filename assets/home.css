@@ -38,7 +38,7 @@ html.doc-viewer{overflow-y:scroll;scrollbar-color:#62564c #151617}
 .standby-card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:11px;background:radial-gradient(ellipse at 68% 30%,#71503965,transparent 58%),linear-gradient(140deg,#201a19,#302721 58%,#171719);color:#e2c6aa;font-size:clamp(11px,1.2vw,15px);letter-spacing:.09em;text-transform:uppercase;font-weight:600;pointer-events:none}
 .standby-mark{font-size:clamp(38px,7vw,100px);color:var(--ink);text-shadow:0 8px 45px #100e0b}
 .doc-home .deck{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;margin:0;padding:6px 12px;background:#141414f0;border:0;border-radius:0;box-shadow:none}
-.doc-home .tv:fullscreen{background:#121212;padding:0;max-width:none}
+.doc-home .tv:fullscreen{background:#121212;padding:0;max-width:none;border:0;box-shadow:none}
 .doc-home .tv:fullscreen .tube{border:0;border-radius:0;margin:0;box-shadow:none}
 .doc-home .tv:fullscreen .deck{z-index:7;border-radius:8px}
 .doc-home .volume{padding:0;box-shadow:none;border:0;background:none;gap:6px}
