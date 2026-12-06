@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "videos": {
     "civilisation-01": {
       "title": "Цивилизация - 1. На грани выживания",
@@ -606,7 +606,8 @@
         "videoId": "9o10FBKsZEQ"
       },
       "author": "Алексей Козлов",
-      "category": "Игровые истории"
+      "category": "Игровые истории",
+      "status": "paused"
     },
     "indika-religion-avantgarde": {
       "title": "Религия, авангард и артхаус | INDIKA",
@@ -616,7 +617,8 @@
         "videoId": "_-72bxSD43Q"
       },
       "author": "Алексей Козлов",
-      "category": "Игровые истории"
+      "category": "Игровые истории",
+      "status": "paused"
     },
     "crime-scene-cleaner-01": {
       "title": "Crime Scene Cleaner: Часть 1. Неправильное решение",
