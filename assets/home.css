@@ -26,7 +26,15 @@ html.doc-viewer{overflow-y:scroll;scrollbar-color:#62564c #151617}
 .video-column{min-width:0}
 .doc-home .tv:not(:fullscreen){display:block;margin:0;padding:0;border:1px solid #494238;border-bottom:0;border-radius:12px 12px 0 0;background:#111;box-shadow:none}
 .doc-home .tv:not(:fullscreen)::before,.doc-home .tube::after,.doc-home .deck::after{display:none}
-.doc-home .tv:not(:fullscreen) .tube{height:var(--screen-h);padding-top:0;border:0;border-radius:11px 11px 0 0;box-shadow:none}
+/* The original player stays full-width and hides its top/bottom controls.
+   Keep the aperture within its actual 16:9 picture instead of zooming it. */
+.doc-home .tv:not(:fullscreen) .tube{
+  --picture-h:calc(var(--screen-w)*.5625);
+  --mask-total:calc(var(--crop-top) + var(--crop-bottom));
+  --mask-delta:max(calc(var(--crop-top) - var(--crop-bottom)),calc(var(--crop-bottom) - var(--crop-top)));
+  height:clamp(calc(var(--picture-h) - var(--mask-total)),var(--screen-h),calc(var(--picture-h) - var(--mask-delta)));
+  padding-top:0;border:0;border-radius:11px 11px 0 0;box-shadow:none
+}
 .standby-card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:11px;background:radial-gradient(ellipse at 68% 30%,#71503965,transparent 58%),linear-gradient(140deg,#201a19,#302721 58%,#171719);color:#e2c6aa;font-size:clamp(11px,1.2vw,15px);letter-spacing:.09em;text-transform:uppercase;font-weight:600;pointer-events:none}
 .standby-mark{font-size:clamp(38px,7vw,100px);color:var(--ink);text-shadow:0 8px 45px #100e0b}
 .doc-home .deck{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;margin:0;padding:6px 12px;background:#141414f0;border:0;border-radius:0;box-shadow:none}
