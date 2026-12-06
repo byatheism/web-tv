@@ -1,10 +1,12 @@
-import {Programme,BroadcastClock} from './schedule.js?v=0.5.7';
-import {$,time,date,el,duration} from './common.js?v=0.4.0';
-import {createMedia,loadYouTube} from './media.js?v=0.5.3';
+import {Programme,BroadcastClock} from './schedule.js?v=0.6.0';
+import {$,time,date,el,duration} from './common.js?v=0.6.0';
+import {createMedia,loadYouTube} from './media.js?v=0.6.0';
 
-const clock=new BroadcastClock(),programme=new Programme(clock);
+import {createViewerGuide} from './guide.js?v=0.6.0';
+
+const clock=new BroadcastClock(),programme=new Programme(clock),guide=createViewerGuide();
 const clockTime=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
-let powered=false,media=null,ready=false,starting=false,generation=0,loaded=null,prepared=null,ended=null,retries=0,retryAt=0,failed=false,lastProgress=0,lastPosition=-1,lastSync=0,listKey='',transitionTimer=0,transitionAt=0,fadeTimer=0,fadeAt=0,breakRevealTimer=0;
+let powered=false,media=null,ready=false,starting=false,generation=0,loaded=null,prepared=null,ended=null,retries=0,retryAt=0,failed=false,lastProgress=0,lastPosition=-1,lastSync=0,transitionTimer=0,transitionAt=0,fadeTimer=0,fadeAt=0,breakRevealTimer=0;
 let volume=70,muted=false,lastAudible=70;
 
 try{
@@ -44,12 +46,6 @@ function revealBreak(){
   breakRevealTimer=setTimeout(()=>{
     if(powered&&!programme.active())setBroadcastFade(false);
   },260);
-}
-function programmeTitle(host,show,fallback=''){
-  host.replaceChildren();
-  if(!show){host.textContent=fallback;return;}
-  if(show.premiere)host.append(el('span','ПРЕМЬЕРА','premiere-badge'),document.createTextNode(' '));
-  host.append(document.createTextNode(programme.video(show).title));
 }
 function setPower(on){
   powered=on;
@@ -229,21 +225,21 @@ function synchronize(){
 function render(){
   const now=clock.now(),active=programme.active(now),p=active&&active.id!==ended?active:null;
   const nextAll=programme.next(now,20),next=nextAll.filter(x=>!x.filler).slice(0,4);
-  $('clock').textContent=date.format(now)+' · '+clockTime.format(now);
+  $('clock').textContent=time.format(now);
   if(!programme.raw)return p;
-
-  if(p?.filler){
-    programmeTitle($('now'),null,'Прямой эфир');
-    $('current-time').textContent=`до ${time.format(p.endMs)}`;
-  }else{
-    programmeTitle($('now'),p,next.length?'Перерыв между передачами':'Эфир завершён');
-    $('current-time').textContent=p?`${time.format(p.startMs)} - ${time.format(p.endMs)} · осталось ${Math.ceil((p.endMs-now)/60000)} мин.`:'';
+  const v=p&&!p.filler?programme.video(p):null;
+  const heading=v?.title||'Документальное телевидение';
+  if($('now').dataset.title!==heading){
+    $('now').dataset.title=heading;
+    const split=heading.indexOf(': ');
+    if(split>0&&split<48&&heading.length-split>23){
+      $('now').replaceChildren(document.createTextNode(heading.slice(0,split)),el('small',heading.slice(split+2)));
+    }else $('now').textContent=heading;
   }
-  $('show-progress').hidden=!p||p.filler;
-  if(p&&!p.filler){
-    $('show-progress').value=(now-p.startMs)/(p.endMs-p.startMs)*100;
-    $('show-progress').setAttribute('aria-label','Прошло передачи');
-  }
+  $('current-premiere').hidden=!v||!p.premiere;
+  $('current-time').textContent=v?`${time.format(p.startMs)}–${time.format(p.endMs)}`:'';
+  $('current-kind').textContent=v?(p.theme||v.series||v.category||'Документальный фильм'):'';
+  guide.show(programme,now,p);
 
   const nextShow=next[0]||null;
   const toNext=nextShow?nextShow.startMs-now:Infinity;
@@ -265,19 +261,6 @@ function render(){
   $('slate-title').textContent=failed&&p?(p.filler?'Прямой эфир':programme.video(p).title):next.length?(next[0].premiere?'Премьера · ':'')+programme.video(next[0]).title:'Новые показы появятся позже';
   $('slate-countdown').textContent=next.length?`${date.format(next[0].startMs)}, ${time.format(next[0].startMs)} · через ${duration((next[0].startMs-now)/1000)}`:'';
 
-  const key=JSON.stringify(next.map(x=>[x.id,x.start,x.premiere,programme.video(x).title]));
-  if(key!==listKey){
-    listKey=key;
-    $('schedule').replaceChildren();
-    for(const x of next){
-      const li=el('li'),t=el('time',date.format(x.startMs)+' в '+time.format(x.startMs)),d=el('div');
-      if(x.premiere)d.append(el('span','ПРЕМЬЕРА','premiere-badge'),document.createTextNode(' '));
-      d.append(document.createTextNode(programme.video(x).title));
-      li.append(t,d);
-      $('schedule').append(li);
-    }
-    if(!next.length)$('schedule').append(el('li','Следующие показы пока не назначены.'));
-  }
   return p;
 }
 function clearTransitionTimer(){
