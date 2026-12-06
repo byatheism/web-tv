@@ -72,6 +72,30 @@ function selectFixedPrograms(catalog,schedule,fixed,now){
   return valid.filter(p=>Date.parse(p.start)<=now);
 }
 
+// Manual slots are UTC+03:00 broadcast starts, never a rewrite of history.
+export const EDITORIAL_REVISION=1;
+const HOUR=3600000, DAY=24*HOUR;
+const at20=ms=>((ms+3*HOUR)%DAY+DAY)%DAY===20*HOUR;
+function next20(ms){
+  const day=Math.floor((ms+3*HOUR)/DAY)*DAY;
+  const target=day+17*HOUR;
+  return target<ms?target+DAY:target;
+}
+function readPins(catalog,schedule,now){
+  if(schedule.editorial===undefined)return new Map();
+  const e=schedule.editorial;
+  if(e?.version!==1||!Array.isArray(e.slots)||e.slots.length>2000)throw Error('Некорректные ручные назначения');
+  const rows=new Map();
+  for(const p of e.slots){
+    const t=Date.parse(p?.start),v=catalog.videos[p?.video];
+    if(!p||typeof p.video!=='string'||!Object.hasOwn(catalog.videos,p.video)||!zoned.test(p.start)||!Number.isFinite(t)||t%HOUR!==0||typeof p.premiere!=='boolean'||(p.premiere&&!at20(t))||rows.has(t))
+      throw Error('Некорректный ручной слот: '+p?.start);
+    if(t>now&&(!isOnAir(v)||v.live||v.category==='Stone Simulator'))throw Error('В ручном слоте нужен активный фильм: '+p.start);
+    rows.set(t,p);
+  }
+  return rows;
+}
+
 export function generateRotation(catalog, schedule, history, now=Date.now()){
   const r=schedule.rotation;
   if(!r?.enabled)return [];
@@ -90,6 +114,17 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
     return {...g,index,members,allMembers};
   }).filter(g=>g.members.length);
   if(groups.length<2)throw Error('Для ротации нужны минимум две группы');
+
+  const editorial=!!schedule.editorial;
+  const pins=readPins(catalog,schedule,now);
+  const groupFor=id=>groups.find(g=>g.members.includes(id));
+  const pinForVideo=new Map();
+  for(const [t,p] of [...pins].sort(([a],[b])=>a-b)){
+    if(t>now&&p.premiere){
+      if(pinForVideo.has(p.video))throw Error('Назначено две премьеры для одного видео');
+      pinForVideo.set(p.video,t);
+    }
+  }
 
   let filler=null;
   if(r.filler){
@@ -153,6 +188,12 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
   const lastExplicit=orderedHistory.at(-1);
   const lastEnd=lastExplicit?.endMs??anchorMs;
   let cursor=slotAtOrAfter(Math.max(anchorMs,lastEnd,now),slotMinutes);
+  const nextPins=[...pins.keys()].filter(t=>t>now&&t>=cursor).sort((a,b)=>a-b);
+  const queue=Object.keys(catalog.videos).filter(id=>groupFor(id)&&!catalog.videos[id].live);
+  for(const t of pins.keys()){
+    if(t>now&&t<cursor&&!orderedHistory.some(p=>p.startMs===t&&p.video===pins.get(t).video&&!!p.premiere===pins.get(t).premiere))
+      throw Error('Ручной слот пересекается с уже зафиксированным или начавшимся показом: '+minskISO(t));
+  }
   let previousGroup=null;
   for(let i=orderedHistory.length-1;i>=0&&!previousGroup;i--){
     const p=orderedHistory[i];
@@ -206,24 +247,55 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
   const initialFillStart=Math.max(lastEnd,now);
   if(cursor>initialFillStart)addFiller(initialFillStart,cursor);
 
-  function choiceFor(group, startMs, enforceRepeat=true){
+  function choiceFor(group, startMs, enforceRepeat=true, fits=()=>true){
     if(group.type==='series'){
-      const idx=groupNext.get(group.id), video=group.members[idx], last=videoLast.get(video);
-      if(enforceRepeat&&last!==undefined&&startMs-last<minRepeatMs)return null;
-      return {video,index:idx};
+      const first=groupNext.get(group.id);
+      for(let j=0;j<(editorial?group.members.length:1);j++){
+        const idx=(first+j)%group.members.length,video=group.members[idx],last=videoLast.get(video);
+        if(!fits(video)||(enforceRepeat&&last!==undefined&&startMs-last<minRepeatMs))continue;
+        return {video,index:idx};
+      }
+      return null;
     }
     const ranked=group.members.map((video,index)=>({video,index,last:videoLast.get(video)??-Infinity}))
       .sort((a,b)=>a.last-b.last||a.index-b.index);
-    return ranked.find(x=>!enforceRepeat||x.last===-Infinity||startMs-x.last>=minRepeatMs)||null;
+    return ranked.find(x=>fits(x.video)&&(!enforceRepeat||x.last===-Infinity||startMs-x.last>=minRepeatMs))||null;
   }
 
   while(cursor<horizonMs){
-    let candidates=groups.filter(g=>g.id!==previousGroup).map(g=>({group:g,choice:choiceFor(g,cursor,true)})).filter(x=>x.choice);
-    if(!candidates.length){
-      candidates=groups.filter(g=>g.id!==previousGroup).map(g=>({group:g,choice:choiceFor(g,cursor,false)})).filter(x=>x.choice);
+    const pinned=pins.get(cursor);
+    let nextBoundary=Infinity, forced=null;
+    if(editorial){
+      const nextPin=nextPins.find(t=>t>cursor);
+      const waiting=queue.filter(id=>!ever.has(id)&&!pinForVideo.has(id));
+      if(nextPin!==undefined)nextBoundary=nextPin;
+      const evening=next20(cursor+1);
+      if(waiting.length)nextBoundary=Math.min(nextBoundary,evening);
+      if(pinned){
+        if(pinned.premiere===ever.has(pinned.video))throw Error('Отметка премьеры не совпадает с историей видео: '+catalog.videos[pinned.video].title);
+        forced=pinned.video;
+      }else if(at20(cursor)){
+        forced=waiting.find(id=>cursor+catalog.videos[id].durationSeconds*1000<=nextBoundary)||null;
+      }
+    }
+    const fits=id=>!editorial||(ever.has(id)&&cursor+catalog.videos[id].durationSeconds*1000<=nextBoundary);
+    let candidates=[];
+    if(forced){
+      const g=groupFor(forced),v=catalog.videos[forced];
+      if(!g||cursor+v.durationSeconds*1000>nextBoundary)throw Error('Ручной слот пересекается со следующим назначением: '+minskISO(cursor));
+      candidates=[{group:g,choice:{video:forced,index:g.members.indexOf(forced)}}];
+    }else{
+      const eligible=groups.filter(g=>g.id!==previousGroup);
+      candidates=eligible.map(g=>({group:g,choice:choiceFor(g,cursor,true,fits)})).filter(x=>x.choice);
+      if(!candidates.length)candidates=eligible.map(g=>({group:g,choice:choiceFor(g,cursor,false,fits)})).filter(x=>x.choice);
+      if(!candidates.length&&editorial){
+        const next=Math.min(cursor+slotMinutes*60000,nextBoundary,horizonMs);
+        addFiller(cursor,next);
+        cursor=next;
+        continue;
+      }
     }
     if(!candidates.length)throw Error('Не удалось продолжить ротацию');
-
     candidates.sort((a,b)=>(groupLast.get(a.group.id)-groupLast.get(b.group.id))||a.group.index-b.group.index);
     const {group,choice}=candidates[0], video=catalog.videos[choice.video];
     const startMs=cursor,endMs=startMs+video.durationSeconds*1000;
@@ -237,6 +309,7 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
       theme:group.label||group.value||group.id,
       rotationGroup:group.id,
       auto:true,
+      ...(pinned?{manual:true}:{}),
       ...(premiere?{premiere:true}:{})
     });
 
@@ -268,6 +341,7 @@ export function validate(catalog, schedule, now=Date.now(), fixed=null) {
     if (v.sourceUrl && !safeURL(v.sourceUrl)) throw Error('Некорректная ссылка: ' + id);
   }
 
+  readPins(catalog,schedule,now);
   const ids=new Set();
   const normalize=p=>{
     const startMs=Date.parse(p.start),endMs=Date.parse(p.end),video=catalog.videos[p.video];
