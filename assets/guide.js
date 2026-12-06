@@ -1,4 +1,4 @@
-import {$,el,time} from './common.js?v=0.6.3';
+import {$,el,time} from './common.js?v=0.6.4';
 
 const dayMs=86400000, minskOffset=3*3600000;
 const dayName=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',weekday:'long',day:'numeric',month:'long'});

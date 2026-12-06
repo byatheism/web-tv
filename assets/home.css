@@ -56,7 +56,18 @@ html.doc-viewer{overflow-y:scroll;scrollbar-color:#62564c #151617}
 .show-meta{border:1px solid #494238;border-top:0;border-radius:0 0 12px 12px;background:var(--surface);padding:18px 24px 23px}
 .show-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;color:var(--soft);font-size:10px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
 .show-kicker:empty,.show-kicker:not(:has(> :not([hidden],:empty))){display:none}
-.programme-premiere{padding:4px 8px;border-radius:4px;background:var(--accent);color:#25190e;letter-spacing:.07em}
+.doc-home :is(.programme-premiere,.guide-premiere){
+  display:inline-flex;align-items:center;gap:6px;max-width:100%;
+  padding:4px 9px;border:1px solid #ffcf91;border-radius:6px;
+  background:linear-gradient(145deg,#ffe1ae,#f5ab55);color:#35210e;
+  font:800 10px/1.2 system-ui,sans-serif;letter-spacing:.085em;text-transform:uppercase;
+  white-space:nowrap;box-shadow:0 1px 3px #0004
+}
+.doc-home :is(.programme-premiere,.guide-premiere)::before{
+  content:"";width:6px;height:6px;flex:none;border-radius:1px;
+  background:currentColor;transform:rotate(45deg)
+}
+.doc-home .programme-premiere[hidden]{display:none}
 #now{font:700 clamp(24px,3vw,39px)/1.13 Georgia,"DejaVu Serif",serif;letter-spacing:-.035em;margin:10px 0 0;overflow-wrap:anywhere}
 #now small{display:block;margin-top:8px;font:400 clamp(14px,1.2vw,17px)/1.35 system-ui,sans-serif;letter-spacing:0;color:#d4cdc3}
 .doc-home #current-time{margin:0;font:inherit}
@@ -72,8 +83,11 @@ html.doc-viewer{overflow-y:scroll;scrollbar-color:#62564c #151617}
 .guide-row time small{display:block;color:var(--soft);font:400 11px system-ui,sans-serif;margin-top:4px}
 .doc-home #schedule li > div{display:block;overflow:visible;font-size:inherit;line-height:inherit}
 .guide-row strong{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
-.doc-home .guide li .guide-label{display:flex;flex-wrap:wrap;gap:2px 9px;margin-top:4px;color:var(--soft);font-size:12px;line-height:1.35}
-.guide .guide-premiere,.doc-home .guide .guide-current time{color:var(--accent)}
+.doc-home :is(#schedule,#day-schedule) .guide-row .guide-label{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;
+  margin-top:6px;color:var(--soft);font-size:12px;line-height:1.35
+}
+.doc-home :is(#schedule,#day-schedule) .guide-current time{color:var(--accent)}
 .guide-current{background:#352a21;box-shadow:inset 3px 0 var(--accent)}
 .doc-home .guide-link{width:100%;border:0;border-radius:0;background:transparent;display:flex;align-items:center;text-align:left;justify-content:space-between;gap:12px;padding:16px 20px;color:var(--accent);font-size:13px;font-weight:750}
 .guide-link:hover{text-decoration:underline}.guide-link[aria-expanded="true"] svg{transform:rotate(90deg)}
