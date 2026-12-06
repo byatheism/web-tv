@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "catalogVersion": 13,
   "edition": "god-of-war-series-20261101",
   "programs": [
@@ -251,5 +251,9 @@
       "playlistId": "PLCvU3DgR5rsE",
       "everyNthSuitableGap": 3
     }
+  },
+  "editorial": {
+    "version": 1,
+    "slots": []
   }
 }
