@@ -1,4 +1,4 @@
-import {$,el,time} from './common.js?v=0.7.0';
+import {$,el,time} from './common.js?v=0.7.1';
 
 const dayMs=86400000, minskOffset=3*3600000, hourMs=3600000;
 const dayName=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',weekday:'long',day:'numeric',month:'long'});
@@ -33,7 +33,7 @@ function fillList(host,shows,active,video,section){
 
 // The compact guide and the timeline share the same rows; only their layout changes.
 function createTimeline(host){
-  const scroll=$('timeline-scroll'), short=host.closest('.guide'), axis=$('timeline-axis');
+  const scroll=$('timeline-scroll'), short=host.closest('.guide'), axis=$('timeline-axis'), rail=$('timeline-rail');
   let rangeKey='', layoutKey='';
   return (shows,now)=>{
     const start=Math.floor((shows[0]?.startMs??now)/hourMs)*hourMs;
@@ -43,14 +43,16 @@ function createTimeline(host){
     const range=valid?start+':'+end:'';
     const layout=valid?range+':'+host.dataset.key:'';
     if(layout!==layoutKey){
+      rail.replaceChildren();
       if(valid){
-        scroll.style.setProperty('--timeline-min',Math.round(span/hourMs*220)+'px');
+        scroll.style.setProperty('--timeline-min',Math.min(880,shows.length*208)+'px');
         axis.style.setProperty('--hour-width',100*hourMs/span+'%');
-        Array.from(host.children).forEach((row,i)=>{
-          const p=shows[i];
-          row.style.setProperty('--from',100*(p.startMs-start)/span+'%');
-          row.style.setProperty('--length',100*(p.endMs-p.startMs)/span+'%');
-        });
+        for(const p of shows){
+          const segment=el('span',undefined,'timeline-segment'+(p.startMs<=now&&now<p.endMs?' is-current':''));
+          segment.style.setProperty('--from',100*(p.startMs-start)/span+'%');
+          segment.style.setProperty('--length',100*(p.endMs-p.startMs)/span+'%');
+          rail.append(segment);
+        }
       }
       layoutKey=layout;
     }

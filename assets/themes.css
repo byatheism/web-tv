@@ -13,7 +13,7 @@
 .doc-home .theme-bar button:hover,.doc-home .theme-bar button[aria-pressed="true"] {background:var(--switch-bg);color:var(--accent)}
 .doc-home .theme-bar button[aria-pressed="true"] {font-weight:750}
 .doc-home .theme-bar button:focus-visible,.timeline-controls button:focus-visible,.timeline-scroll:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
-.timeline-axis,.timeline-controls {display:none}
+.timeline-axis,.timeline-rail,.timeline-controls {display:none}
 
 /* The journal is paper and ink, not a filter on the video. */
 html[data-theme="journal"] {scrollbar-color:#918671 #f4f0e5}
@@ -67,22 +67,29 @@ html[data-theme="timeline"] {scrollbar-color:#507181 #101922}
   content:"";position:absolute;z-index:1;left:var(--marker,-5%);top:18px;height:7px;width:7px;
   transform:translateX(-50%);background:var(--accent);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none
 }
+[data-theme="timeline"] .guide[data-has-timeline="true"] .timeline-rail {
+  display:block;position:relative;height:5px;margin:0 0 11px;background:#101922;border-radius:4px;overflow:hidden
+}
+.timeline-segment {
+  position:absolute;left:var(--from);width:var(--length);height:100%;
+  border-radius:4px;background:#50808a
+}
+.timeline-segment.is-current {background:var(--accent)}
 [data-theme="timeline"] .guide[data-has-timeline="true"] #schedule {
-  position:relative;height:112px;
-  background:repeating-linear-gradient(90deg,transparent 0 calc(var(--hour-width) - 1px),var(--stroke) calc(var(--hour-width) - 1px) var(--hour-width))
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-auto-rows:122px;gap:8px;
+  position:relative
 }
 [data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-row {
-  position:absolute;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
-  left:var(--from);top:0;width:max(1px,calc(var(--length) - 4px));height:100%;
-  gap:3px;padding:7px 8px;min-height:0;overflow:hidden;
-  border:1px solid var(--stroke);border-radius:6px;background:#101922
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  gap:4px;padding:10px 12px;min-height:0;min-width:0;overflow:hidden;
+  border:1px solid var(--stroke);border-radius:8px;background:#101922
 }
 [data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-current {
   background:var(--current-bg);border-color:var(--accent);box-shadow:none
 }
 [data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-row time {font-size:12px}
 [data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-row strong {
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px
 }
 [data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-label {font-size:11px;margin-top:3px}
 [data-theme="timeline"] .timeline-controls.can-scroll {
