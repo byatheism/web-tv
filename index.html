@@ -4,10 +4,17 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DOC TV</title>
 <meta name="description" content="Документальные фильмы и авторские программы по единому эфирному расписанию.">
-<link rel="stylesheet" href="./assets/style.css?v=0.6.8">
-<link rel="stylesheet" href="./assets/features.css?v=0.6.8">
-<link rel="stylesheet" href="./assets/home.css?v=0.6.8">
+<link rel="stylesheet" href="./assets/style.css?v=0.6.9">
+<link rel="stylesheet" href="./assets/features.css?v=0.6.9">
+<link rel="stylesheet" href="./assets/home.css?v=0.6.9">
+<link rel="stylesheet" href="./assets/themes.css?v=0.6.9">
+<script src="./assets/theme.js?v=0.6.9"></script>
 </head><body class="doc-home">
+<div class="theme-bar" id="theme-switch" role="group" aria-label="Оформление DOC TV">
+  <button type="button" data-theme-option="cinema" aria-pressed="true"><span>01</span> Кинозал</button>
+  <button type="button" data-theme-option="journal" aria-pressed="false"><span>02</span> Журнал</button>
+  <button type="button" data-theme-option="timeline" aria-pressed="false"><span>03</span> Шкала</button>
+</div>
 <header class="masthead">
   <a class="wordmark" href="./"><span class="doc-logo">DOC<b>TV</b></span><span class="tagline">Документальное<br>телевидение</span></a>
   <nav aria-label="Основное меню"><a href="./" aria-current="page">Эфир</a><a href="#programme" data-open-guide>Программа передач</a><a href="./about.html">О канале</a></nav>
@@ -24,7 +31,16 @@
 <div id="status" role="status" aria-live="polite"></div></div>
 <aside class="guide" aria-labelledby="guide-title">
   <header class="guide-head"><h2 id="guide-title">Программа</h2><span id="guide-date"></span></header>
-  <ul id="schedule"></ul>
+  <div class="timeline-controls" role="group" aria-label="Прокрутка шкалы">
+    <button id="timeline-left" type="button" aria-label="Раньше">←</button>
+    <button id="timeline-right" type="button" aria-label="Позже">→</button>
+  </div>
+  <div id="timeline-scroll" class="timeline-scroll">
+    <div class="timeline-content">
+      <div id="timeline-axis" class="timeline-axis" aria-hidden="true"></div>
+      <ul id="schedule"></ul>
+    </div>
+  </div>
   <button type="button" class="guide-link" id="guide-toggle" aria-controls="programme" aria-expanded="false">Вся программа <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12l8-8M6 4h6v6"/></svg></button>
 </aside>
 </div>
@@ -38,5 +54,5 @@
   </div>
   <ul id="day-schedule"></ul>
 </details>
-</main><script type="module" src="./assets/player.js?v=0.6.8"></script>
+</main><script type="module" src="./assets/player.js?v=0.6.9"></script>
 </body></html>

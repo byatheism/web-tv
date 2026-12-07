@@ -1,0 +1,122 @@
+/* Viewer themes. Never scale, crop or recreate the broadcast player. */
+.doc-home {--switch-bg:#392918;--current-bg:#352a21;--slot-time:#e3d8c9;--tv-chrome:#f5f0e9}
+.theme-bar {
+  width:var(--screen-case);max-width:calc(100% - 36px);margin:auto;
+  min-height:40px;padding:4px 0;display:flex;justify-content:flex-end;align-items:center;
+  gap:3px;border-bottom:1px solid var(--stroke)
+}
+.doc-home .theme-bar button {
+  border:0;border-radius:4px;background:none;color:var(--soft);
+  font:500 12px/1.2 system-ui,sans-serif;white-space:nowrap;min-height:31px;padding:5px 10px;
+  cursor:pointer;box-shadow:none
+}
+.doc-home .theme-bar button:hover,.doc-home .theme-bar button[aria-pressed="true"] {background:var(--switch-bg);color:var(--accent)}
+.doc-home .theme-bar button[aria-pressed="true"] {font-weight:750}
+.doc-home .theme-bar button:focus-visible,.timeline-controls button:focus-visible,.timeline-scroll:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.doc-home .theme-bar button span {font-variant-numeric:tabular-nums}
+.timeline-axis,.timeline-controls {display:none}
+
+/* The journal is paper and ink, not a filter on the video. */
+html[data-theme="journal"] {scrollbar-color:#918671 #f4f0e5}
+[data-theme="journal"] .doc-home {
+  --surface:#ece6d8;--stroke:#cfc8b5;--ink:#272b23;--soft:#505546;--accent:#245341;
+  --switch-bg:#dce7d7;--current-bg:#dce7d7;--slot-time:#245341;
+  background:#f4f0e5
+}
+[data-theme="journal"] .doc-home .masthead {border-bottom:3px double var(--stroke)}
+[data-theme="journal"] .doc-home .doc-logo {font:800 29px/1 Georgia,serif;letter-spacing:-.06em}
+[data-theme="journal"] .doc-home :is(.guide-head h2,.guide-full summary,.guide-row strong) {font-family:Georgia,"DejaVu Serif",serif}
+[data-theme="journal"] .doc-home #now small {color:var(--soft)}
+[data-theme="journal"] .doc-home :is(.guide,.show-meta) {border-color:var(--stroke);border-radius:3px}
+[data-theme="journal"] .doc-home .show-meta {border-radius:0 0 3px 3px}
+[data-theme="journal"] .doc-home .date-picker button {background:#f4f0e5;border-color:#938770}
+[data-theme="journal"] .doc-home :is(.programme-premiere,.guide-premiere) {
+  border-color:#81a18e;border-radius:100px;background:#dce7d7;color:#245341;box-shadow:none
+}
+[data-theme="journal"] .doc-home #schedule:has(.guide-row) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-theme="journal"] .doc-home #schedule .guide-row {
+  display:block;min-width:0;padding:13px 15px 15px;min-height:0;border-right:1px solid var(--stroke)
+}
+[data-theme="journal"] .doc-home #schedule .guide-row:nth-child(4n) {border-right:0}
+[data-theme="journal"] .doc-home #schedule .guide-row time {margin-bottom:7px;font-size:14px}
+[data-theme="journal"] .doc-home #schedule .guide-row strong {font-size:17px}
+[data-theme="journal"] .doc-home #schedule .guide-current {box-shadow:inset 0 3px var(--accent)}
+
+/* Teal timeline uses the actual schedule timestamps, omitting filler rows. */
+html[data-theme="timeline"] {scrollbar-color:#507181 #101922}
+[data-theme="timeline"] .doc-home {
+  --surface:#182934;--stroke:#324b5a;--ink:#edf5f8;--soft:#adc0cd;--accent:#9ce3d6;
+  --switch-bg:#21423f;--current-bg:#21423f;--slot-time:#b6cbd6;
+  background:radial-gradient(ellipse at 50% 20%,#162633,#101922 70%)
+}
+[data-theme="timeline"] .doc-home :is(.programme-premiere,.guide-premiere) {
+  border-color:#6aafa2;border-radius:100px;background:#21423f;color:#bcf9ed;box-shadow:none
+}
+[data-theme="timeline"] .doc-home .date-picker button {background:#14232e;border-color:#507180}
+[data-theme="timeline"] .guide[data-has-timeline="true"] {position:relative}
+[data-theme="timeline"] .guide[data-has-timeline="true"] .timeline-scroll {
+  overflow-x:auto;padding:10px 12px 12px;scrollbar-width:thin;
+  scrollbar-color:#597785 #14232e;overflow-anchor:none
+}
+[data-theme="timeline"] .guide[data-has-timeline="true"] .timeline-content {min-width:var(--timeline-min,0px)}
+[data-theme="timeline"] .guide[data-has-timeline="true"] .timeline-axis {
+  display:flex;position:relative;color:var(--soft);font:700 12px/1.2 ui-monospace,Consolas,monospace;
+  min-height:24px
+}
+.timeline-axis span {flex:0 0 var(--hour-width);padding:2px 3px 5px}
+.timeline-axis::after {
+  content:"";position:absolute;z-index:1;left:var(--marker,-5%);top:18px;height:7px;width:7px;
+  transform:translateX(-50%);background:var(--accent);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none
+}
+[data-theme="timeline"] .guide[data-has-timeline="true"] #schedule {
+  position:relative;height:112px;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(var(--hour-width) - 1px),var(--stroke) calc(var(--hour-width) - 1px) var(--hour-width))
+}
+[data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-row {
+  position:absolute;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  left:var(--from);top:0;width:max(1px,calc(var(--length) - 4px));height:100%;
+  gap:3px;padding:7px 8px;min-height:0;overflow:hidden;
+  border:1px solid var(--stroke);border-radius:6px;background:#101922
+}
+[data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-current {
+  background:var(--current-bg);border-color:var(--accent);box-shadow:none
+}
+[data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-row time {font-size:12px}
+[data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-row strong {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px
+}
+[data-theme="timeline"] .guide[data-has-timeline="true"] #schedule .guide-label {font-size:11px;margin-top:3px}
+[data-theme="timeline"] .timeline-controls.can-scroll {
+  display:flex;justify-content:flex-end;gap:6px;padding:8px 12px 0
+}
+.timeline-controls button {
+  color:var(--accent);background:#14232e;border:1px solid #507180;border-radius:5px;
+  font:600 16px system-ui,sans-serif;min-height:30px;min-width:41px;cursor:pointer
+}
+.timeline-controls button:disabled {opacity:.45;cursor:default}
+
+.doc-home .masthead {width:var(--screen-case);max-width:calc(100% - 36px)}
+@media (max-width:700px) {
+  .doc-home .masthead {gap:11px}
+  .doc-home .masthead nav {gap:10px}
+  .doc-home .clock-box > span {display:none}
+}
+/* Use the same centered aperture and vertical guide in every theme, as in the mockup. */
+.doc-home :is(.broadcast-layout,.eyebrow,.guide-full) {max-width:var(--screen-case);margin-inline:auto}
+.doc-home .broadcast-layout {grid-template-columns:minmax(0,1fr)}
+.doc-home :is(#schedule,#day-schedule) .guide-row time {color:var(--slot-time)}
+.doc-home :is(#schedule,#day-schedule) .guide-current time {color:var(--accent)}
+.doc-home .guide-current {background:var(--current-bg)}
+/* Keep controls and overlays readable and unchanged by the outside page palette. */
+.doc-home .tv {--ink:var(--tv-chrome);--accent:#ffbf78;--soft:#beb6aa}
+.doc-home .guide-full,.doc-home .guide,.doc-home .video-column {min-width:0}
+@media (max-width:700px) {
+  [data-theme="journal"] .doc-home #schedule:has(.guide-row) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-theme="journal"] .doc-home #schedule .guide-row:nth-child(2n) {border-right:0}
+}
+@media (max-width:440px) {
+  .doc-home .theme-bar button {font-size:11px;min-height:32px;padding:5px 8px}
+}
+[data-theme="cinema"] .doc-home #now,[data-theme="timeline"] .doc-home #now {
+  font-family:system-ui,sans-serif;letter-spacing:-.035em
+}
