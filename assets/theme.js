@@ -1,8 +1,8 @@
 (() => {
   const key = 'web-tv:theme';
-  const themes = new Set(['cinema', 'journal', 'timeline']);
+  const themes = new Set(['journal', 'timeline']);
   const root = document.documentElement;
-  let theme = 'cinema';
+  let theme = 'timeline';
   try {
     const saved = localStorage.getItem(key);
     if (themes.has(saved)) theme = saved;

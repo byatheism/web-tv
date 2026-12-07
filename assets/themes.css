@@ -7,13 +7,12 @@
 }
 .doc-home .theme-bar button {
   border:0;border-radius:4px;background:none;color:var(--soft);
-  font:500 12px/1.2 system-ui,sans-serif;white-space:nowrap;min-height:31px;padding:5px 10px;
+  font:500 12px/1.2 system-ui,sans-serif;white-space:nowrap;inline-size:116px;max-inline-size:calc((100% - 3px)/2);block-size:34px;padding:5px 8px;text-align:center;
   cursor:pointer;box-shadow:none
 }
 .doc-home .theme-bar button:hover,.doc-home .theme-bar button[aria-pressed="true"] {background:var(--switch-bg);color:var(--accent)}
 .doc-home .theme-bar button[aria-pressed="true"] {font-weight:750}
 .doc-home .theme-bar button:focus-visible,.timeline-controls button:focus-visible,.timeline-scroll:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
-.doc-home .theme-bar button span {font-variant-numeric:tabular-nums}
 .timeline-axis,.timeline-controls {display:none}
 
 /* The journal is paper and ink, not a filter on the video. */
@@ -115,8 +114,8 @@ html[data-theme="timeline"] {scrollbar-color:#507181 #101922}
   [data-theme="journal"] .doc-home #schedule .guide-row:nth-child(2n) {border-right:0}
 }
 @media (max-width:440px) {
-  .doc-home .theme-bar button {font-size:11px;min-height:32px;padding:5px 8px}
+  .doc-home .theme-bar button {font-size:11px}
 }
-[data-theme="cinema"] .doc-home #now,[data-theme="timeline"] .doc-home #now {
+[data-theme="timeline"] .doc-home #now {
   font-family:system-ui,sans-serif;letter-spacing:-.035em
 }
