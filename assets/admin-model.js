@@ -1,4 +1,4 @@
-import {clone, validate, isOnAir, safeURL} from './schedule.js?v=0.5.7';
+import {clone, validate, isOnAir, safeURL} from './schedule.js?v=0.7.2';
 
 const yt=/^[A-Za-z0-9_-]{11}$/;
 export function sourceFromUrl(raw){

@@ -1,4 +1,4 @@
-import {$,el,time} from './common.js?v=0.7.1';
+import {$,el,time} from './common.js?v=0.7.2';
 
 const dayMs=86400000, minskOffset=3*3600000, hourMs=3600000;
 const dayName=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',weekday:'long',day:'numeric',month:'long'});
@@ -31,48 +31,8 @@ function fillList(host,shows,active,video,section){
   }
 }
 
-// The compact guide and the timeline share the same rows; only their layout changes.
-function createTimeline(host){
-  const scroll=$('timeline-scroll'), short=host.closest('.guide'), axis=$('timeline-axis'), rail=$('timeline-rail');
-  let rangeKey='', layoutKey='';
-  return (shows,now)=>{
-    const start=Math.floor((shows[0]?.startMs??now)/hourMs)*hourMs;
-    const end=Math.ceil((shows.at(-1)?.endMs??now)/hourMs)*hourMs;
-    const span=end-start;
-    const valid=shows.length>0&&span>=hourMs&&span<=12*hourMs;
-    const range=valid?start+':'+end:'';
-    const layout=valid?range+':'+host.dataset.key:'';
-    if(layout!==layoutKey){
-      rail.replaceChildren();
-      if(valid){
-        scroll.style.setProperty('--timeline-min',Math.min(880,shows.length*208)+'px');
-        axis.style.setProperty('--hour-width',100*hourMs/span+'%');
-        for(const p of shows){
-          const segment=el('span',undefined,'timeline-segment'+(p.startMs<=now&&now<p.endMs?' is-current':''));
-          segment.style.setProperty('--from',100*(p.startMs-start)/span+'%');
-          segment.style.setProperty('--length',100*(p.endMs-p.startMs)/span+'%');
-          rail.append(segment);
-        }
-      }
-      layoutKey=layout;
-    }
-    if(range!==rangeKey){
-      axis.replaceChildren();
-      if(valid)for(let t=start;t<end;t+=hourMs)axis.append(el('span',time.format(t)));
-      short.dataset.hasTimeline=String(valid);
-      rangeKey=range;
-      short.dispatchEvent(new Event('doc-tv:timeline-layout'));
-    }
-    if(!valid)return;
-    const marker=now>=start&&now<end;
-    const value=marker?((now-start)/span*100).toFixed(2)+'%':'-5%';
-    if(axis.style.getPropertyValue('--marker')!==value)axis.style.setProperty('--marker',value);
-  };
-}
-
 export function createViewerGuide(){
   const details=$('programme'),toggle=$('guide-toggle'),short=$('schedule');
-  const paintTimeline=createTimeline(short);
   let chosen=null,last=null;
   function paint(programme,now,active){
     if(!programme.raw)return;
@@ -83,7 +43,6 @@ export function createViewerGuide(){
     $('guide-date').textContent=dateLabel(now);
     const shortShows=current?[current,...next.slice(0,3)]:next;
     fillList(short,shortShows,current,p=>programme.video(p),today);
-    paintTimeline(shortShows,now);
     if(!details.open)return;
     $('programme-date').textContent=dateLabel(selected*dayMs);
     $('programme-prev').disabled=selected<=today;

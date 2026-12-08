@@ -66,7 +66,7 @@ function selectFixedPrograms(catalog,schedule,fixed,now){
   if(!fixed||!Array.isArray(fixed.programs))return [];
   const valid=fixed.programs.filter(p=>p&&catalog.videos[p.video]&&typeof p.start==='string'&&typeof p.end==='string');
   const exact=fixed.scheduleVersion===schedule.version&&fixed.catalogVersion===catalog.version&&sameCatalogIds(catalog,fixed);
-  if(exact)return valid.filter(p=>Date.parse(p.start)<=now||isOnAir(catalog.videos[p.video]));
+  if(exact&&(!schedule.rotation?.gamesNightOnly||valid.every(p=>Date.parse(p.start)<=now||fitsNight(catalog.videos[p.video],Date.parse(p.start),Date.parse(p.end)))))return valid.filter(p=>Date.parse(p.start)<=now||isOnAir(catalog.videos[p.video]));
   // If the catalogue or rotation changed, keep history and the already-started show,
   // but regenerate everything that has not started yet.
   return valid.filter(p=>Date.parse(p.start)<=now);
@@ -75,6 +75,14 @@ function selectFixedPrograms(catalog,schedule,fixed,now){
 // Manual slots are UTC+03:00 broadcast starts, never a rewrite of history.
 export const EDITORIAL_REVISION=1;
 const HOUR=3600000, DAY=24*HOUR;
+const nightOnly=v=>['Игровые истории','Stone Simulator'].includes(v?.category)||v?.series==='God of War';
+export function fitsNight(v,start,end){
+  if(!nightOnly(v))return true;
+  const local=(start+3*HOUR)%DAY;
+  if(local>=8*HOUR&&local<23*HOUR)return false;
+  const remaining=local>=23*HOUR?DAY-local+8*HOUR:8*HOUR-local;
+  return end-start<=remaining;
+}
 const at20=ms=>((ms+3*HOUR)%DAY+DAY)%DAY===20*HOUR;
 function next20(ms){
   const day=Math.floor((ms+3*HOUR)/DAY)*DAY;
@@ -90,6 +98,7 @@ function readPins(catalog,schedule,now){
     const t=Date.parse(p?.start),v=catalog.videos[p?.video];
     if(!p||typeof p.video!=='string'||!Object.hasOwn(catalog.videos,p.video)||!zoned.test(p.start)||!Number.isFinite(t)||t%HOUR!==0||typeof p.premiere!=='boolean'||(p.premiere&&!at20(t))||rows.has(t))
       throw Error('Некорректный ручной слот: '+p?.start);
+    if(schedule.rotation?.gamesNightOnly&&t>now&&!fitsNight(v,t,t+v.durationSeconds*1000))throw Error('Игры разрешены только с 23:00 до 08:00: '+p.start);
     if(t>now&&(!isOnAir(v)||v.live||v.category==='Stone Simulator'))throw Error('В ручном слоте нужен активный фильм: '+p.start);
     rows.set(t,p);
   }
@@ -205,7 +214,7 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
   function addFiller(startMs,endMs){
     if(endMs-startMs<1000)return;
     const gapSeconds=(endMs-startMs)/1000;
-    const stone=stones?chooseStoneExcerpt(catalog,stones.members,gapSeconds,stoneLast,startMs):null;
+    const stone=stones&&(!r.gamesNightOnly||fitsNight({category:"Stone Simulator"},startMs,endMs))?chooseStoneExcerpt(catalog,stones.members,gapSeconds,stoneLast,startMs):null;
     // Keep underwater nature cams the dominant filler, even if Stone Simulator
     // can technically fill every short gap.
     if(stone&&suitableSinceStone>=stoneEvery-1){
@@ -250,7 +259,7 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
   function choiceFor(group, startMs, enforceRepeat=true, fits=()=>true){
     if(group.type==='series'){
       const first=groupNext.get(group.id);
-      for(let j=0;j<(editorial?group.members.length:1);j++){
+      for(let j=0;j<(editorial&&!(r.gamesNightOnly&&group.members.every(id=>nightOnly(catalog.videos[id])))?group.members.length:1);j++){
         const idx=(first+j)%group.members.length,video=group.members[idx],last=videoLast.get(video);
         if(!fits(video)||(enforceRepeat&&last!==undefined&&startMs-last<minRepeatMs))continue;
         return {video,index:idx};
@@ -270,15 +279,19 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
       const waiting=queue.filter(id=>!ever.has(id)&&!pinForVideo.has(id));
       if(nextPin!==undefined)nextBoundary=nextPin;
       const evening=next20(cursor+1);
-      if(waiting.length)nextBoundary=Math.min(nextBoundary,evening);
+      if(waiting.some(id=>!r.gamesNightOnly||!nightOnly(catalog.videos[id])))nextBoundary=Math.min(nextBoundary,evening);
       if(pinned){
-        if(pinned.premiere===ever.has(pinned.video))throw Error('Отметка премьеры не совпадает с историей видео: '+catalog.videos[pinned.video].title);
+        if(!(r.gamesNightOnly&&nightOnly(catalog.videos[pinned.video]))&&pinned.premiere===ever.has(pinned.video))throw Error('Отметка премьеры не совпадает с историей видео: '+catalog.videos[pinned.video].title);
         forced=pinned.video;
       }else if(at20(cursor)){
-        forced=waiting.find(id=>cursor+catalog.videos[id].durationSeconds*1000<=nextBoundary)||null;
+        forced=waiting.find(id=>(!r.gamesNightOnly||!nightOnly(catalog.videos[id]))&&cursor+catalog.videos[id].durationSeconds*1000<=nextBoundary)||null;
       }
     }
-    const fits=id=>!editorial||(ever.has(id)&&cursor+catalog.videos[id].durationSeconds*1000<=nextBoundary);
+    const fits=id=>{
+      const v=catalog.videos[id],end=cursor+v.durationSeconds*1000;
+      if(r.gamesNightOnly&&!fitsNight(v,cursor,end))return false;
+      return !editorial||((ever.has(id)||(r.gamesNightOnly&&nightOnly(v)))&&end<=nextBoundary);
+    };
     let candidates=[];
     if(forced){
       const g=groupFor(forced),v=catalog.videos[forced];
@@ -300,7 +313,7 @@ export function generateRotation(catalog, schedule, history, now=Date.now()){
     const {group,choice}=candidates[0], video=catalog.videos[choice.video];
     const startMs=cursor,endMs=startMs+video.durationSeconds*1000;
     const stamp=minskISO(startMs).slice(0,16).replace(/[-:T]/g,'');
-    const premiere=!ever.has(choice.video);
+    const premiere=!ever.has(choice.video)&&!(r.gamesNightOnly&&nightOnly(video));
     generated.push({
       id:`auto-${stamp}-${group.id}-${choice.video}`,
       video:choice.video,

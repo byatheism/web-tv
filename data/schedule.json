@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "catalogVersion": 13,
   "edition": "god-of-war-series-20261101",
   "programs": [
@@ -250,7 +250,8 @@
       "label": "Stone Simulator",
       "playlistId": "PLCvU3DgR5rsE",
       "everyNthSuitableGap": 3
-    }
+    },
+    "gamesNightOnly": true
   },
   "editorial": {
     "version": 1,
