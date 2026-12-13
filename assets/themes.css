@@ -77,3 +77,21 @@ html[data-theme="timeline"] {scrollbar-color:#507181 #101922}
 [data-theme="timeline"] .doc-home #now {
   font-family:system-ui,sans-serif;letter-spacing:-.035em
 }
+
+/* Keep the compact programme next to the screen on wide viewports.
+   Preserve the same card styles and the existing stacked mobile layout. */
+@media (min-width:1024px) {
+  .doc-home main {
+    --broadcast-width:min(1440px,calc(100vw - 80px));
+    --guide-width:clamp(280px,26vw,360px);
+    --broadcast-gap:24px;
+  }
+  .doc-home :is(.broadcast-layout,.eyebrow) {max-width:var(--broadcast-width)}
+  .doc-home .broadcast-layout {
+    --screen-w:calc(var(--broadcast-width) - var(--guide-width) - var(--broadcast-gap) - 2px);
+    grid-template-columns:minmax(0,1fr) var(--guide-width);
+    gap:var(--broadcast-gap);
+  }
+  .doc-home .broadcast-layout #schedule:has(.guide-row) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doc-home .broadcast-layout #schedule .guide-row:nth-child(2n) {border-right:0}
+}
