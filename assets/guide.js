@@ -1,4 +1,4 @@
-import {$,el,time} from './common.js?v=0.7.3';
+import {$,el,time} from './common.js?v=0.7.4';
 
 const dayMs=86400000, minskOffset=3*3600000, hourMs=3600000;
 const dayName=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',weekday:'long',day:'numeric',month:'long'});
@@ -55,12 +55,33 @@ export function createViewerGuide(){
   $('programme-prev').onclick=()=>shift(-1);
   $('programme-next').onclick=()=>shift(1);
   $('programme-today').onclick=()=>{chosen=null;if(last)paint(...last);};
-  toggle.onclick=()=>{details.open=!details.open;};
+  const summary=details.querySelector('summary');
+  function openGuide(shouldFocus=true){
+    details.hidden=false;
+    details.open=true;
+    toggle.setAttribute('aria-expanded','true');
+    if(last)paint(...last);
+    if(shouldFocus)summary.focus({preventScroll:true});
+    requestAnimationFrame(()=>{
+      if(!details.open)return;
+      const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+      details.scrollIntoView({behavior,block:'start'});
+    });
+  }
+  toggle.onclick=()=>{if(details.open)details.open=false;else openGuide();};
   details.addEventListener('toggle',()=>{
     toggle.setAttribute('aria-expanded',String(details.open));
-    if(last)paint(...last);
+    if(!details.open){
+      const returnFocus=details.contains(document.activeElement);
+      details.hidden=true;
+      if(returnFocus)toggle.focus();
+    }
   });
-  for(const a of document.querySelectorAll('[data-open-guide]'))a.addEventListener('click',()=>{details.open=true;});
-  if(location.hash==='#programme')details.open=true;
+  for(const a of document.querySelectorAll('[data-open-guide]'))a.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    openGuide();
+  });
+  if(location.hash==='#programme')openGuide(false);
   return {show};
 }

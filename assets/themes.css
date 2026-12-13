@@ -92,6 +92,8 @@ html[data-theme="timeline"] {scrollbar-color:#507181 #101922}
     grid-template-columns:minmax(0,1fr) var(--guide-width);
     gap:var(--broadcast-gap);
   }
-  .doc-home .broadcast-layout #schedule:has(.guide-row) {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .doc-home .broadcast-layout #schedule .guide-row:nth-child(2n) {border-right:0}
+  .doc-home .broadcast-layout #schedule:has(.guide-row) {grid-template-columns:minmax(0,1fr)}
+  .doc-home .broadcast-layout #schedule .guide-row {border-right:0}
 }
+.doc-home .guide-full[hidden] {display:none}
+.doc-home .guide-full {scroll-margin-top:16px}
