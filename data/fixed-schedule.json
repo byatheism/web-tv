@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T00:35:49.042Z",
-  "freezeUntil": "2026-12-30T00:35:49.042Z",
+  "generatedAt": "2026-12-28T00:56:04.198Z",
+  "freezeUntil": "2026-12-31T00:56:04.198Z",
   "catalogVersion": 16,
   "scheduleVersion": 19,
   "sourceEdition": "god-of-war-series-20261101",
@@ -28884,6 +28884,388 @@
       "video": "cam-tropical-reef",
       "start": "2026-12-30T03:34:49.000+03:00",
       "end": "2026-12-30T04:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612300400-voyages-voyages-discovery-05",
+      "video": "voyages-discovery-05",
+      "start": "2026-12-30T04:00:00.000+03:00",
+      "end": "2026-12-30T04:58:01.000+03:00",
+      "theme": "Великие географические открытия",
+      "rotationGroup": "voyages",
+      "auto": true
+    },
+    {
+      "id": "stone-202612300458-stone-xo3FZ0Fn68k",
+      "video": "stone-xo3FZ0Fn68k",
+      "start": "2026-12-30T04:58:01.000+03:00",
+      "end": "2026-12-30T05:00:00.000+03:00",
+      "offsetSeconds": 0,
+      "theme": "Stone Simulator",
+      "rotationGroup": "stone",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612300500-earth-earth-bbc-03",
+      "video": "earth-bbc-03",
+      "start": "2026-12-30T05:00:00.000+03:00",
+      "end": "2026-12-30T05:51:08.000+03:00",
+      "theme": "Земля BBC",
+      "rotationGroup": "earth",
+      "auto": true
+    },
+    {
+      "id": "filler-202612300551-cam-utopia-sandy-channel",
+      "video": "cam-utopia-sandy-channel",
+      "start": "2026-12-30T05:51:08.000+03:00",
+      "end": "2026-12-30T06:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612300600-civilisation-civilisation-09",
+      "video": "civilisation-09",
+      "start": "2026-12-30T06:00:00.000+03:00",
+      "end": "2026-12-30T06:50:01.000+03:00",
+      "theme": "Цивилизация",
+      "rotationGroup": "civilisation",
+      "auto": true
+    },
+    {
+      "id": "filler-202612300650-cam-utopia-back-channel",
+      "video": "cam-utopia-back-channel",
+      "start": "2026-12-30T06:50:01.000+03:00",
+      "end": "2026-12-30T07:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612300700-documentaries-bbc-911",
+      "video": "bbc-911",
+      "start": "2026-12-30T07:00:00.000+03:00",
+      "end": "2026-12-30T07:58:43.000+03:00",
+      "theme": "Документальный фильм",
+      "rotationGroup": "documentaries",
+      "auto": true
+    },
+    {
+      "id": "stone-202612300758-stone-FK_pxbFJyIQ",
+      "video": "stone-FK_pxbFJyIQ",
+      "start": "2026-12-30T07:58:43.000+03:00",
+      "end": "2026-12-30T08:00:00.000+03:00",
+      "offsetSeconds": 2053,
+      "theme": "Stone Simulator",
+      "rotationGroup": "stone",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612300800-voyages-voyages-discovery-01",
+      "video": "voyages-discovery-01",
+      "start": "2026-12-30T08:00:00.000+03:00",
+      "end": "2026-12-30T08:58:57.000+03:00",
+      "theme": "Великие географические открытия",
+      "rotationGroup": "voyages",
+      "auto": true
+    },
+    {
+      "id": "filler-202612300858-cam-aquarium-pacific",
+      "video": "cam-aquarium-pacific",
+      "start": "2026-12-30T08:58:57.000+03:00",
+      "end": "2026-12-30T09:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612300900-earth-earth-bbc-04",
+      "video": "earth-bbc-04",
+      "start": "2026-12-30T09:00:00.000+03:00",
+      "end": "2026-12-30T09:52:11.000+03:00",
+      "theme": "Земля BBC",
+      "rotationGroup": "earth",
+      "auto": true
+    },
+    {
+      "id": "filler-202612300952-cam-utopia-top-wall",
+      "video": "cam-utopia-top-wall",
+      "start": "2026-12-30T09:52:11.000+03:00",
+      "end": "2026-12-30T10:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301000-civilisation-civilisation-10",
+      "video": "civilisation-10",
+      "start": "2026-12-30T10:00:00.000+03:00",
+      "end": "2026-12-30T10:49:01.000+03:00",
+      "theme": "Цивилизация",
+      "rotationGroup": "civilisation",
+      "auto": true
+    },
+    {
+      "id": "filler-202612301049-cam-tropical-reef",
+      "video": "cam-tropical-reef",
+      "start": "2026-12-30T10:49:01.000+03:00",
+      "end": "2026-12-30T11:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301100-documentaries-yt-TSAh5K4uHlM",
+      "video": "yt-TSAh5K4uHlM",
+      "start": "2026-12-30T11:00:00.000+03:00",
+      "end": "2026-12-30T11:48:42.000+03:00",
+      "theme": "Документальный фильм",
+      "rotationGroup": "documentaries",
+      "auto": true
+    },
+    {
+      "id": "filler-202612301148-cam-utopia-sandy-channel",
+      "video": "cam-utopia-sandy-channel",
+      "start": "2026-12-30T11:48:42.000+03:00",
+      "end": "2026-12-30T12:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301200-voyages-voyages-discovery-02",
+      "video": "voyages-discovery-02",
+      "start": "2026-12-30T12:00:00.000+03:00",
+      "end": "2026-12-30T12:59:00.000+03:00",
+      "theme": "Великие географические открытия",
+      "rotationGroup": "voyages",
+      "auto": true
+    },
+    {
+      "id": "filler-202612301259-cam-utopia-back-channel",
+      "video": "cam-utopia-back-channel",
+      "start": "2026-12-30T12:59:00.000+03:00",
+      "end": "2026-12-30T13:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301300-earth-earth-bbc-05",
+      "video": "earth-bbc-05",
+      "start": "2026-12-30T13:00:00.000+03:00",
+      "end": "2026-12-30T13:52:15.000+03:00",
+      "theme": "Земля BBC",
+      "rotationGroup": "earth",
+      "auto": true
+    },
+    {
+      "id": "filler-202612301352-cam-aquarium-pacific",
+      "video": "cam-aquarium-pacific",
+      "start": "2026-12-30T13:52:15.000+03:00",
+      "end": "2026-12-30T14:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301400-civilisation-civilisation-11",
+      "video": "civilisation-11",
+      "start": "2026-12-30T14:00:00.000+03:00",
+      "end": "2026-12-30T14:49:46.000+03:00",
+      "theme": "Цивилизация",
+      "rotationGroup": "civilisation",
+      "auto": true
+    },
+    {
+      "id": "filler-202612301449-cam-utopia-top-wall",
+      "video": "cam-utopia-top-wall",
+      "start": "2026-12-30T14:49:46.000+03:00",
+      "end": "2026-12-30T15:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301500-documentaries-bbc-tutankhamun",
+      "video": "bbc-tutankhamun",
+      "start": "2026-12-30T15:00:00.000+03:00",
+      "end": "2026-12-30T15:44:04.000+03:00",
+      "theme": "Документальный фильм",
+      "rotationGroup": "documentaries",
+      "auto": true
+    },
+    {
+      "id": "filler-202612301544-cam-tropical-reef",
+      "video": "cam-tropical-reef",
+      "start": "2026-12-30T15:44:04.000+03:00",
+      "end": "2026-12-30T16:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301600-voyages-voyages-discovery-03",
+      "video": "voyages-discovery-03",
+      "start": "2026-12-30T16:00:00.000+03:00",
+      "end": "2026-12-30T16:59:00.000+03:00",
+      "theme": "Великие географические открытия",
+      "rotationGroup": "voyages",
+      "auto": true
+    },
+    {
+      "id": "filler-202612301659-cam-utopia-sandy-channel",
+      "video": "cam-utopia-sandy-channel",
+      "start": "2026-12-30T16:59:00.000+03:00",
+      "end": "2026-12-30T17:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301700-earth-earth-bbc-01",
+      "video": "earth-bbc-01",
+      "start": "2026-12-30T17:00:00.000+03:00",
+      "end": "2026-12-30T17:52:06.000+03:00",
+      "theme": "Земля BBC",
+      "rotationGroup": "earth",
+      "auto": true
+    },
+    {
+      "id": "filler-202612301752-cam-utopia-back-channel",
+      "video": "cam-utopia-back-channel",
+      "start": "2026-12-30T17:52:06.000+03:00",
+      "end": "2026-12-30T18:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301800-civilisation-civilisation-12",
+      "video": "civilisation-12",
+      "start": "2026-12-30T18:00:00.000+03:00",
+      "end": "2026-12-30T18:49:31.000+03:00",
+      "theme": "Цивилизация",
+      "rotationGroup": "civilisation",
+      "auto": true
+    },
+    {
+      "id": "filler-202612301849-cam-aquarium-pacific",
+      "video": "cam-aquarium-pacific",
+      "start": "2026-12-30T18:49:31.000+03:00",
+      "end": "2026-12-30T19:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612301900-documentaries-natgeo-earth-biography",
+      "video": "natgeo-earth-biography",
+      "start": "2026-12-30T19:00:00.000+03:00",
+      "end": "2026-12-30T20:33:59.000+03:00",
+      "theme": "Документальный фильм",
+      "rotationGroup": "documentaries",
+      "auto": true
+    },
+    {
+      "id": "filler-202612302033-cam-utopia-top-wall",
+      "video": "cam-utopia-top-wall",
+      "start": "2026-12-30T20:33:59.000+03:00",
+      "end": "2026-12-30T21:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612302100-voyages-voyages-discovery-04",
+      "video": "voyages-discovery-04",
+      "start": "2026-12-30T21:00:00.000+03:00",
+      "end": "2026-12-30T21:59:17.000+03:00",
+      "theme": "Великие географические открытия",
+      "rotationGroup": "voyages",
+      "auto": true
+    },
+    {
+      "id": "filler-202612302159-cam-tropical-reef",
+      "video": "cam-tropical-reef",
+      "start": "2026-12-30T21:59:17.000+03:00",
+      "end": "2026-12-30T22:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612302200-earth-earth-bbc-02",
+      "video": "earth-bbc-02",
+      "start": "2026-12-30T22:00:00.000+03:00",
+      "end": "2026-12-30T22:52:13.000+03:00",
+      "theme": "Земля BBC",
+      "rotationGroup": "earth",
+      "auto": true
+    },
+    {
+      "id": "filler-202612302252-cam-utopia-sandy-channel",
+      "video": "cam-utopia-sandy-channel",
+      "start": "2026-12-30T22:52:13.000+03:00",
+      "end": "2026-12-30T23:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612302300-god-of-war-god-of-war-03",
+      "video": "god-of-war-03",
+      "start": "2026-12-30T23:00:00.000+03:00",
+      "end": "2026-12-31T02:06:29.000+03:00",
+      "theme": "God of War",
+      "rotationGroup": "god-of-war",
+      "auto": true
+    },
+    {
+      "id": "filler-202612310206-cam-utopia-back-channel",
+      "video": "cam-utopia-back-channel",
+      "start": "2026-12-31T02:06:29.000+03:00",
+      "end": "2026-12-31T03:00:00.000+03:00",
+      "theme": "Прямой эфир - веб-камера",
+      "rotationGroup": "webcams",
+      "filler": true,
+      "auto": true
+    },
+    {
+      "id": "auto-202612310300-games-ashes-to-ashes-kcd2",
+      "video": "ashes-to-ashes-kcd2",
+      "start": "2026-12-31T03:00:00.000+03:00",
+      "end": "2026-12-31T03:20:57.000+03:00",
+      "theme": "Игровые истории",
+      "rotationGroup": "games",
+      "auto": true
+    },
+    {
+      "id": "filler-202612310320-cam-aquarium-pacific",
+      "video": "cam-aquarium-pacific",
+      "start": "2026-12-31T03:20:57.000+03:00",
+      "end": "2026-12-31T04:00:00.000+03:00",
       "theme": "Прямой эфир - веб-камера",
       "rotationGroup": "webcams",
       "filler": true,
